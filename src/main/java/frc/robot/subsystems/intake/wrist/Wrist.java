@@ -6,6 +6,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Timer;
 import frc.robot.Constants;
 import frc.robot.Constants.RobotMode;
+import frc.robot.util.MotorAnalysis;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
 
@@ -24,7 +25,8 @@ public class Wrist {
         IDLING,
         STOWING,
         DEPLOYING,
-        HOMING
+        HOMING,
+        BROKEN
     }
 
     @Setter
@@ -43,6 +45,10 @@ public class Wrist {
     }
 
     private SystemState handleStateTransitions() {
+        if (systemState == SystemState.BROKEN && !MotorAnalysis.reset()) return SystemState.BROKEN;
+
+        if (MotorAnalysis.check("Intake/Wrist")) return SystemState.BROKEN;
+
         if (!isWristHomed && wantedState != WantedState.HOME) {
             wristHomeTimestamp = Double.NaN;
             return SystemState.IDLING;
@@ -63,7 +69,7 @@ public class Wrist {
                 if (!DriverStation.isDisabled()) {
                     if (Constants.currentMode == RobotMode.SIM) {
                         if (Double.isNaN(wristHomeTimestamp)) wristHomeTimestamp = Timer.getFPGATimestamp();
-                        else if (Seconds.of(Timer.getFPGATimestamp() - wristHomeTimestamp).gte(Seconds.of(5))) {
+                        else if (Seconds.of(Timer.getFPGATimestamp() - wristHomeTimestamp).gte(Seconds.of(2))) {
                             wristHomeTimestamp = Double.NaN;
                             isWristHomed = true;
                             tareWristPosition(WRIST_HOME_RESET_POSITION);
