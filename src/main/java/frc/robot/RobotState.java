@@ -1,14 +1,12 @@
 package frc.robot;
 
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.geometry.*;
 import edu.wpi.first.units.measure.Distance;
 import frc.robot.Constants.FieldConstants;
 import lombok.Getter;
-import org.littletonrobotics.junction.*;
+import org.littletonrobotics.junction.AutoLogOutput;
 
-import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.*;
 
 public class RobotState {
     private static RobotState instance;
@@ -24,6 +22,7 @@ public class RobotState {
 
     /**
      * Update the RobotState copy of the robot's position on the field
+     *
      * @param robotPose the pose to set
      */
     public void addPoseObservation(Pose2d robotPose) {

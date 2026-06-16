@@ -6,9 +6,10 @@ package frc.robot.util;
 public class NetworkTablesPathUtil {
     /**
      * Join two or more {@link String} objects to form a key
-     *
+     * <p>
      * This automatically adds "/" between the base and each part
-     * @param base The highest-level directory
+     *
+     * @param base  The highest-level directory
      * @param parts The subdirectories
      * @return
      */
@@ -21,6 +22,7 @@ public class NetworkTablesPathUtil {
 
     /**
      * Remove preceding and succeeding "/" characters
+     *
      * @param s
      * @return
      */
@@ -30,6 +32,7 @@ public class NetworkTablesPathUtil {
 
     /**
      * Remove preceding "/" characters
+     *
      * @param s
      * @return
      */
@@ -42,6 +45,7 @@ public class NetworkTablesPathUtil {
 
     /**
      * Remove succeeding "/" characters
+     *
      * @param s
      * @return
      */

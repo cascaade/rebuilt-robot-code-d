@@ -10,7 +10,8 @@ import edu.wpi.first.units.measure.Voltage;
 import org.littletonrobotics.junction.Logger;
 
 import static edu.wpi.first.units.Units.*;
-import static frc.robot.subsystems.intake.IntakeConstants.WristConstants.*;
+import static frc.robot.subsystems.intake.IntakeConstants.WristConstants.WRIST_CONTROL_CONSTANTS;
+import static frc.robot.subsystems.intake.IntakeConstants.WristConstants.WRIST_SPARK_CONFIG;
 
 public class WristIOSpark implements WristIO {
     private final SparkMax wristMotor;

@@ -1,11 +1,8 @@
 package frc.robot.subsystems.shooter;
 
 import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.MutAngularVelocity;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.Constants.FieldConstants;
 import frc.robot.RobotState;
 import frc.robot.subsystems.shooter.ShooterIO.ShooterIOInputs;
 import frc.robot.util.ShooterLUT;
@@ -17,7 +14,6 @@ import java.util.function.Supplier;
 
 import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.shooter.ShooterConstants.SHOOTER_SPEED_TOLERANCE;
-import static frc.robot.subsystems.shooter.ShooterConstants.shooterMaxSpeed;
 
 public class ShooterFSM extends SubsystemBase {
     public enum WantedState {
@@ -44,7 +40,7 @@ public class ShooterFSM extends SubsystemBase {
     private final ShooterIOInputsAutoLogged[] shooterIOInputs;
 
     public ShooterFSM(ShooterIO shooterIOa, ShooterIO shooterIOb, ShooterIO shooterIOc, Supplier<Pose2d> robotPoseSupplier) {
-        this.shooterIOs = new ShooterIO[] { shooterIOa, shooterIOb, shooterIOc };
+        this.shooterIOs = new ShooterIO[]{shooterIOa, shooterIOb, shooterIOc};
         this.robotPoseSupplier = robotPoseSupplier;
 
         this.shooterIOInputs = new ShooterIOInputsAutoLogged[3];

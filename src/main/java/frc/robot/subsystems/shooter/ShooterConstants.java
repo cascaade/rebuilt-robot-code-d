@@ -5,7 +5,7 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.units.measure.AngularVelocity;
 import frc.robot.util.TunableControlConstants;
 
-import static edu.wpi.first.units.Units.RadiansPerSecond;
+import static edu.wpi.first.units.Units.*;
 
 public class ShooterConstants {
     public static final int shooterLMotorCANID = 16;

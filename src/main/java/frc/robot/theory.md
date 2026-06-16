@@ -2,11 +2,13 @@
 
 tracking all states across all subsystems
 
-some of the file names are not as they seem because there's already a file named _Subsystem from the previous code version
+some of the file names are not as they seem because there's already a file named _Subsystem from the previous code
+version
 
 ## a little bit of a note
 
-these states should cover <u>all</u> wanted outcomes from the robot, so if there is something you want to command the robot to do, it has to fit into one of the states provided
+these states should cover <u>all</u> wanted outcomes from the robot, so if there is something you want to command the
+robot to do, it has to fit into one of the states provided
 
 ## Climb - ClimberSubsystem.java
 
@@ -42,20 +44,20 @@ these states should cover <u>all</u> wanted outcomes from the robot, so if there
 
 ### Rollers - Rollers.java
 
-| WantedState      | description |   | SystemState        | description |
-|------------------|-------------|---|--------------------|-------------|
-| IDLE             |             |   | IDLING             |             |
-| INTAKE           |             |   | INTAKING           |             |
-| OUTTAKE          |             |   | OUTTAKING          |             |
+| WantedState | description |   | SystemState | description |
+|-------------|-------------|---|-------------|-------------|
+| IDLE        |             |   | IDLING      |             |
+| INTAKE      |             |   | INTAKING    |             |
+| OUTTAKE     |             |   | OUTTAKING   |             |
 
 ### Wrist - Wrist.java
 
-| WantedState  | description |   | SystemState     | description |
-|--------------|-------------|---|-----------------|-------------|
-| IDLE         |             |   | IDLING          |             |
-| STOW         |             |   | STOWING         |             |
-| DEPLOY       |             |   | DEPLOYING       |             |
-| HOME         |             |   | HOMING          |             |
+| WantedState | description |   | SystemState | description |
+|-------------|-------------|---|-------------|-------------|
+| IDLE        |             |   | IDLING      |             |
+| STOW        |             |   | STOWING     |             |
+| DEPLOY      |             |   | DEPLOYING   |             |
+| HOME        |             |   | HOMING      |             |
 
 ## LEDs - LEDSubsystem.java
 
@@ -70,11 +72,11 @@ these states should cover <u>all</u> wanted outcomes from the robot, so if there
 
 ## Shooter - ShooterFSM.java
 
-| WantedState      | description |   | SystemState        | description |
-|------------------|-------------|---|--------------------|-------------|
-| IDLE             |             |   | IDLING             |             |
-| RESPONSIVE       |             |   | RESPONDING         |             |
-| PASS             |             |   | PASSING            |             |
+| WantedState | description |   | SystemState | description |
+|-------------|-------------|---|-------------|-------------|
+| IDLE        |             |   | IDLING      |             |
+| RESPONSIVE  |             |   | RESPONDING  |             |
+| PASS        |             |   | PASSING     |             |
 
 ## Swerve - SwerveFSM.java
 

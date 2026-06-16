@@ -4,10 +4,8 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
 
-import java.util.EnumMap;
-
 import static frc.robot.subsystems.led.LEDAnimation.LEDAnimationType.*;
-import static frc.robot.subsystems.led.LEDConstants.*;
+import static frc.robot.subsystems.led.LEDConstants.BUFFER_LENGTH;
 
 public class LEDSubsystem extends SubsystemBase {
     public enum WantedState {
@@ -71,8 +69,8 @@ public class LEDSubsystem extends SubsystemBase {
                     BLINK,
                     0,
                     BUFFER_LENGTH,
-                        1,
-                    new int[] { 255, 0, 0 }
+                    1,
+                    new int[]{255, 0, 0}
                 ));
                 break;
             case AUTONOMOUS:
@@ -81,7 +79,7 @@ public class LEDSubsystem extends SubsystemBase {
                     0,
                     BUFFER_LENGTH,
                     2,
-                    new int[] { 255, 160, 0 }
+                    new int[]{255, 160, 0}
                 ));
                 break;
             case TELEOP:
@@ -90,7 +88,7 @@ public class LEDSubsystem extends SubsystemBase {
                     0,
                     BUFFER_LENGTH,
                     2,
-                    new int[] { 0, 255, 0 }
+                    new int[]{0, 255, 0}
                 ));
                 break;
             case AIMING_HUB:
@@ -99,7 +97,7 @@ public class LEDSubsystem extends SubsystemBase {
                     0,
                     BUFFER_LENGTH,
                     3,
-                    new int[] { 0, 255, 0 }
+                    new int[]{0, 255, 0}
                 ));
                 break;
             case INTAKING:
@@ -108,7 +106,7 @@ public class LEDSubsystem extends SubsystemBase {
                     0,
                     20,
                     12,
-                    new int[] { 0, 0, 255 }
+                    new int[]{0, 0, 255}
                 ));
                 break;
             case PASSING:
@@ -117,7 +115,7 @@ public class LEDSubsystem extends SubsystemBase {
                     0,
                     BUFFER_LENGTH,
                     4,
-                    new int[] { 0, 0, 255 }
+                    new int[]{0, 0, 255}
                 ));
             case HOMING:
                 controllerIO.setAnimation(new LEDAnimation(
@@ -125,7 +123,7 @@ public class LEDSubsystem extends SubsystemBase {
                     0,
                     10,
                     10,
-                    new int[] { 255, 255, 255 }
+                    new int[]{255, 255, 255}
                 ));
                 break;
             case BOOT, SHOOT:
@@ -134,10 +132,10 @@ public class LEDSubsystem extends SubsystemBase {
                     0,
                     BUFFER_LENGTH,
                     -4,
-                    new int[] { 0, 0, 255 },
-                    new int[] { 0, 0, 255 },
-                    new int[] { 255, 225, 0 },
-                    new int[] { 255, 225, 0 }
+                    new int[]{0, 0, 255},
+                    new int[]{0, 0, 255},
+                    new int[]{255, 225, 0},
+                    new int[]{255, 225, 0}
                 ));
                 break;
             default:

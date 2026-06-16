@@ -198,33 +198,41 @@ public class TunableControlConstants {
         return withSimS(kS).withSimG(kG).withSimV(kV).withSimA(kA);
     }
 
-    /** Checks if values were updated on the dashboard. */
+    /**
+     * Checks if values were updated on the dashboard.
+     */
     public boolean hasChanged(int id) {
         return Constants.tuningMode
-            && (kP.hasChanged(id)
-                | kI.hasChanged(id)
-                | kD.hasChanged(id)
-                | kS.hasChanged(id)
-                | kV.hasChanged(id)
-                | kA.hasChanged(id)
-                | kG.hasChanged(id));
+            && (
+                kP.hasChanged(id)
+                || kI.hasChanged(id)
+                || kD.hasChanged(id)
+                || kS.hasChanged(id)
+                || kV.hasChanged(id)
+                || kA.hasChanged(id)
+                || kG.hasChanged(id)
+            );
     }
 
     public boolean hasChanged() {
         return hasChanged(defaultChangeId);
     }
 
-    /** Checks if simulation-only values were updated on the dashboard. */
+    /**
+     * Checks if simulation-only values were updated on the dashboard.
+     */
     public boolean hasSimChanged(int id) {
         return Constants.currentMode == Constants.RobotMode.SIM
             && Constants.tuningMode
-            && (simKP.hasChanged(id)
-                | simKI.hasChanged(id)
-                | simKD.hasChanged(id)
-                | simKS.hasChanged(id)
-                | simKV.hasChanged(id)
-                | simKA.hasChanged(id)
-                | simKG.hasChanged(id));
+            && (
+                simKP.hasChanged(id)
+                || simKI.hasChanged(id)
+                || simKD.hasChanged(id)
+                || simKS.hasChanged(id)
+                || simKV.hasChanged(id)
+                || simKA.hasChanged(id)
+                || simKG.hasChanged(id)
+            );
     }
 
     public boolean hasSimChanged() {
@@ -361,6 +369,7 @@ public class TunableControlConstants {
     /**
      * Apply constants to a PID controller if any primary value or any simulation value has changed
      * Applies the constants that correspond to the current robotMode
+     *
      * @param config the controller to apply constants to
      * @return if any value has changed and the constants have been applied
      */
@@ -378,6 +387,7 @@ public class TunableControlConstants {
 
     /**
      * Apply constants to a PID controller if any primary value has changed
+     *
      * @param config the controller to apply constants to
      * @return if any value has changed and the constants have been applied
      */
@@ -392,6 +402,7 @@ public class TunableControlConstants {
 
     /**
      * Apply constants to a PID controller if any simulation value has changed
+     *
      * @param config the controller to apply constants to
      * @return if any value has changed and the constants have been applied
      */

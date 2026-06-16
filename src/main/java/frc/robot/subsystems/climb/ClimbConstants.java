@@ -8,8 +8,7 @@ import edu.wpi.first.units.measure.Voltage;
 import frc.robot.Constants;
 import frc.robot.util.TunableControlConstants;
 
-import static edu.wpi.first.units.Units.Radians;
-import static edu.wpi.first.units.Units.Volts;
+import static edu.wpi.first.units.Units.*;
 
 public class ClimbConstants {
     public static enum ClimbPose {
@@ -62,7 +61,7 @@ public class ClimbConstants {
             .uvwAverageDepth(2);
         CLIMBER_CONFIG.closedLoop
             .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-            .outputRange(-1,1);
+            .outputRange(-1, 1);
         CLIMBER_CONFIG.signals
             .absoluteEncoderPositionAlwaysOn(true)
             .absoluteEncoderPositionPeriodMs((int) (1000.0 / Constants.odometryFrequency))

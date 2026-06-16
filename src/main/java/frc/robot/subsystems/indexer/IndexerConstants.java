@@ -7,8 +7,7 @@ import edu.wpi.first.units.measure.AngularVelocity;
 import frc.robot.Constants;
 import frc.robot.util.TunableControlConstants;
 
-import static edu.wpi.first.units.Units.RadiansPerSecond;
-import static edu.wpi.first.units.Units.Volts;
+import static edu.wpi.first.units.Units.*;
 import static frc.robot.Constants.NOMINAL_VOLTAGE;
 
 public class IndexerConstants {

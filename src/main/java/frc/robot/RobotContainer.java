@@ -4,21 +4,17 @@
 
 package frc.robot;
 
-import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj.Preferences;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.WaitCommand;
-import edu.wpi.first.wpilibj2.command.WaitUntilCommand;
+import edu.wpi.first.wpilibj2.command.*;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.autos.AutoBrain;
 import frc.robot.subsystems.Superstructure;
 import frc.robot.subsystems.Superstructure.WantedSuperState;
 import frc.robot.subsystems.indexer.*;
-import frc.robot.subsystems.intake.*;
 import frc.robot.subsystems.intake.IntakeConstants.RollerConstants;
 import frc.robot.subsystems.intake.IntakeConstants.WristConstants;
+import frc.robot.subsystems.intake.IntakeFSM;
 import frc.robot.subsystems.intake.rollers.RollersIO;
 import frc.robot.subsystems.intake.rollers.RollersIOSpark;
 import frc.robot.subsystems.intake.wrist.WristIO;
@@ -86,7 +82,8 @@ public class RobotContainer {
             case SIM:
                 swerveSubsystem = new SwerveFSM(
                     controller,
-                    new GyroIO() {},
+                    new GyroIO() {
+                    },
                     new SDSModuleIOSim(),
                     new SDSModuleIOSim(),
                     new SDSModuleIOSim(),
@@ -94,10 +91,14 @@ public class RobotContainer {
                 );
                 visionSubsystem = new VisionSubsystem(
                     swerveSubsystem::addVisionMeasurement,
-                    new VisionIO() {},
-                    new VisionIO() {},
-                    new VisionIO() {},
-                    new VisionIO() {}
+                    new VisionIO() {
+                    },
+                    new VisionIO() {
+                    },
+                    new VisionIO() {
+                    },
+                    new VisionIO() {
+                    }
                 );
                 shooterSubsystem = new ShooterFSM(
                     new ShooterIOSim(),
@@ -106,12 +107,16 @@ public class RobotContainer {
                     swerveSubsystem::getPose
                 );
                 indexerSubsystem = new IndexerSubsystem(
-                    new ConveyorIO() {},
-                    new KickerIO() {}
+                    new ConveyorIO() {
+                    },
+                    new KickerIO() {
+                    }
                 );
                 intakeSubsystem = new IntakeFSM(
-                    new WristIO() {},
-                    new RollersIO() {}
+                    new WristIO() {
+                    },
+                    new RollersIO() {
+                    }
                 );
                 break;
             default:
@@ -119,31 +124,46 @@ public class RobotContainer {
                     controller,
                     new GyroIO() {
                     },
-                    new SDSModuleIO() {},
-                    new SDSModuleIO() {},
-                    new SDSModuleIO() {},
-                    new SDSModuleIO() {}
+                    new SDSModuleIO() {
+                    },
+                    new SDSModuleIO() {
+                    },
+                    new SDSModuleIO() {
+                    },
+                    new SDSModuleIO() {
+                    }
                 );
                 visionSubsystem = new VisionSubsystem(
                     swerveSubsystem::addVisionMeasurement,
-                    new VisionIO() {},
-                    new VisionIO() {},
-                    new VisionIO() {},
-                    new VisionIO() {}
+                    new VisionIO() {
+                    },
+                    new VisionIO() {
+                    },
+                    new VisionIO() {
+                    },
+                    new VisionIO() {
+                    }
                 );
                 shooterSubsystem = new ShooterFSM(
-                    new ShooterIO() {},
-                    new ShooterIO() {},
-                    new ShooterIO() {},
+                    new ShooterIO() {
+                    },
+                    new ShooterIO() {
+                    },
+                    new ShooterIO() {
+                    },
                     swerveSubsystem::getPose
                 );
                 indexerSubsystem = new IndexerSubsystem(
-                    new ConveyorIO() {},
-                    new KickerIO() {}
+                    new ConveyorIO() {
+                    },
+                    new KickerIO() {
+                    }
                 );
                 intakeSubsystem = new IntakeFSM(
-                    new WristIO() {},
-                    new RollersIO() {}
+                    new WristIO() {
+                    },
+                    new RollersIO() {
+                    }
                 );
                 break;
         }
@@ -159,7 +179,7 @@ public class RobotContainer {
             shooterSubsystem,
             ledSubsystem
         );
-        
+
         configureBindings();
 
         autoBrain = new AutoBrain(superstructure, swerveSubsystem);

@@ -3,13 +3,10 @@ package frc.robot.subsystems.shooter;
 import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 import edu.wpi.first.math.filter.SlewRateLimiter;
-import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.units.measure.MutAngularVelocity;
-import edu.wpi.first.units.measure.Voltage;
+import edu.wpi.first.units.measure.*;
 import org.littletonrobotics.junction.Logger;
 
-import static edu.wpi.first.units.Units.RadiansPerSecond;
-import static edu.wpi.first.units.Units.Volts;
+import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.shooter.ShooterConstants.FLYWHEEL_CONTROL_CONSTANTS;
 import static frc.robot.subsystems.shooter.ShooterConstants.FLYWHEEL_SPARK_CONFIG;
 
@@ -51,13 +48,13 @@ public class ShooterIOTalon implements ShooterIO {
         );
     }
 
-    @Override 
+    @Override
     public void setOpenLoop(Voltage voltage) {
         rateLimiter.calculate(currentVelocity.in(RadiansPerSecond));
         motor.setVoltage(voltage.in(Volts));
     }
 
-    public void updateInputs(ShooterIOInputs inputs){
+    public void updateInputs(ShooterIOInputs inputs) {
         currentVelocity.mut_replace(motor.getVelocity().getValue());
         inputs.velocity.mut_replace(currentVelocity);
 

@@ -8,6 +8,7 @@ import edu.wpi.first.math.MathUtil;
 public class SwerveMathUtil {
     /**
      * A record that contains information about a given translation
+     *
      * @param x the x-magnitude of the translation
      * @param y the y-magnitude of the translation
      */
@@ -15,8 +16,9 @@ public class SwerveMathUtil {
 
     /**
      * Calculate the speed multiplier based on an input
+     *
      * @param rawSpeedFactorInput the requested (input) slowness (0-1), 1 being slowest
-     * @param slowedMult the lowest the multiplier can be, limiting the output between this and 1
+     * @param slowedMult          the lowest the multiplier can be, limiting the output between this and 1
      * @return the gain to multiply the speeds by in swerve velocity calculations
      */
     public static double calculateSpeedFactor(double rawSpeedFactorInput, double slowedMult) {
@@ -25,10 +27,11 @@ public class SwerveMathUtil {
 
     /**
      * Adjust a controller input based on a curve
+     *
      * @param controllerInput the input double provided by the controller
-     * @param deadband the range of input in either direction to ignore
-     * @param minThreshold the minimum output if outside the deadband
-     * @param steepness how steep the input curve is
+     * @param deadband        the range of input in either direction to ignore
+     * @param minThreshold    the minimum output if outside the deadband
+     * @param steepness       how steep the input curve is
      * @return the adjusted output based on the described curve
      */
     public static double adjustAxisInput(
@@ -58,8 +61,9 @@ public class SwerveMathUtil {
 
     /**
      * Convert controller inputs into a robot velocity translation
-     * @param rawX raw controller input x
-     * @param rawY raw controller input y
+     *
+     * @param rawX        raw controller input x
+     * @param rawY        raw controller input y
      * @param speedFactor raw controller input speed factor
      * @return the robot velocity translation (0-1 on both scales)
      */
@@ -88,7 +92,8 @@ public class SwerveMathUtil {
 
     /**
      * Convert controller inputs into a robot angular velocity
-     * @param rawOmega raw controller input omega
+     *
+     * @param rawOmega    raw controller input omega
      * @param speedFactor raw controller input speed factor
      * @return the angular velocity scale of the robot (0-1)
      */

@@ -1,14 +1,11 @@
 package frc.robot.autos;
 
-import choreo.auto.AutoFactory;
-import choreo.auto.AutoRoutine;
-import choreo.auto.AutoTrajectory;
+import choreo.auto.*;
 import choreo.trajectory.TrajectorySample;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
-import frc.robot.Constants;
 import frc.robot.subsystems.Superstructure;
 import frc.robot.subsystems.Superstructure.WantedSuperState;
 import frc.robot.subsystems.swerve.SwerveFSM;
@@ -102,8 +99,7 @@ public class AutoBrain {
                     superstructure.shootCommand().withTimeout(6),
                     paths[i + 1].cmd()
                 ));
-            }
-            else if (shouldIntakeDuring(pathN)) {
+            } else if (shouldIntakeDuring(pathN)) {
                 paths[i].active().onTrue(
                     Commands.runOnce(
                         () -> superstructure.setWantedSuperState(
@@ -121,13 +117,11 @@ public class AutoBrain {
                 );
 
                 paths[i].done().onTrue(paths[i + 1].cmd());
-            }
-            else if (shouldWaitfor5After(EP)) {
+            } else if (shouldWaitfor5After(EP)) {
                 paths[i].done().onTrue(
-                    paths[i+ 1].cmd()
+                    paths[i + 1].cmd()
                 );
-            }
-            else {
+            } else {
                 paths[i].done().onTrue(
                     paths[i + 1].cmd()
                 );
@@ -204,7 +198,7 @@ public class AutoBrain {
      * Returns true if the shooter flywheel should begin spinning at the START
      * of the given path segment, so it is up to speed by the time the robot
      * reaches the shoot waypoint at the end of that segment.
-     *
+     * <p>
      * Add any path here where pre-spinning the shooter during travel is required.
      */
     private boolean shouldSpinShooterDuring(String path) {
@@ -224,8 +218,8 @@ public class AutoBrain {
         return path.equals("Auto2__2_5") || path.equals("Auto2__5_6a") || path.equals("Auto2__2_3") ||
             path.equals("Auto3__5_6") || path.equals("Auto1__2_3") || path.equals("Auto2__2_4a") ||
             path.equals("Auto2__5_2") || path.equals("Auto1__2_5") || path.equals("Auto3__5_2") ||
-            path.equals("Auto1__2_4") || path.equals("Auto1__4_11") || path.equals("Auto1__2_9") || 
-            path.equals("Auto3__5_10") || path.equals("Auto1__1_3") || path.equals("Auto1__5_2") || 
+            path.equals("Auto1__2_4") || path.equals("Auto1__4_11") || path.equals("Auto1__2_9") ||
+            path.equals("Auto3__5_10") || path.equals("Auto1__1_3") || path.equals("Auto1__5_2") ||
             path.equals("Auto1__4_3") || path.equals("Auto1__4_13");
     }
 

@@ -7,5 +7,5 @@ public class VisionIOLimelight implements VisionIO {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'updateInputs'");
     }
-    
+
 }

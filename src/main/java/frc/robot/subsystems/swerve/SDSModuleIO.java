@@ -1,14 +1,7 @@
 package frc.robot.subsystems.swerve;
 
 import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.units.measure.MutAngle;
-import edu.wpi.first.units.measure.MutAngularVelocity;
-import edu.wpi.first.units.measure.MutCurrent;
-import edu.wpi.first.units.measure.MutDistance;
-import edu.wpi.first.units.measure.MutLinearVelocity;
-import edu.wpi.first.units.measure.MutVoltage;
-import edu.wpi.first.units.measure.Voltage;
+import edu.wpi.first.units.measure.*;
 import org.littletonrobotics.junction.AutoLog;
 
 import static edu.wpi.first.units.Units.*;
@@ -33,20 +26,30 @@ public interface SDSModuleIO {
         public MutCurrent driveCurrentAmps = Amps.mutable(0);
     }
 
-    /** Updates loggable inputs. */
+    /**
+     * Updates loggable inputs.
+     */
     public default void updateInputs(SDSModuleIOInputs inputs) {}
 
     public default void syncControlConstants() {}
 
-    /** Set drive velocity setpoint */
+    /**
+     * Set drive velocity setpoint
+     */
     public default void setDriveVelocity(AngularVelocity velocity) {}
 
-    /** Set turn position setpoint */
+    /**
+     * Set turn position setpoint
+     */
     public default void setTurnPosition(Rotation2d position) {}
 
-    /** Run turn motor at specified open loop value. */
+    /**
+     * Run turn motor at specified open loop value.
+     */
     public default void setTurnOpenLoop(Voltage output) {}
 
-    /** Run drive motor at specified open loop value. */
+    /**
+     * Run drive motor at specified open loop value.
+     */
     public default void setDriveOpenLoop(Voltage output) {}
 }

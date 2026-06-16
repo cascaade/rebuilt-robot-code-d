@@ -1,8 +1,6 @@
 package frc.robot.subsystems.swerve;
 
-import com.ctre.phoenix6.BaseStatusSignal;
-import com.ctre.phoenix6.StatusCode;
-import com.ctre.phoenix6.StatusSignal;
+import com.ctre.phoenix6.*;
 import com.ctre.phoenix6.configs.Pigeon2Configuration;
 import com.ctre.phoenix6.hardware.Pigeon2;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -20,7 +18,7 @@ public class GyroIOPigeon implements GyroIO {
         pigeon.getConfigurator().apply(new Pigeon2Configuration());
         pigeon.reset();
         pigeon.optimizeBusUtilization();
-        
+
         yaw = pigeon.getYaw();
         yawVelocity = pigeon.getAngularVelocityZWorld();
 
@@ -38,7 +36,7 @@ public class GyroIOPigeon implements GyroIO {
         inputs.yawPosition = Rotation2d.fromDegrees(yaw.getValueAsDouble());
         inputs.yawVelocityRadPerSec = Units.degreesToRadians(yawVelocity.getValueAsDouble());
     }
-    
+
     @Override
     public void zeroGyro() {
         pigeon.reset();

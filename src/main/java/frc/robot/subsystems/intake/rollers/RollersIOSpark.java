@@ -1,18 +1,17 @@
 package frc.robot.subsystems.intake.rollers;
 
 import com.revrobotics.RelativeEncoder;
-import com.revrobotics.spark.ClosedLoopSlot;
+import com.revrobotics.spark.*;
 import com.revrobotics.spark.SparkBase.ControlType;
-import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.SparkMax;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.Timer;
 import org.littletonrobotics.junction.Logger;
 
 import static edu.wpi.first.units.Units.*;
-import static frc.robot.subsystems.intake.IntakeConstants.RollerConstants.*;
+import static frc.robot.subsystems.intake.IntakeConstants.RollerConstants.ROLLERS_CONTROL_CONSTANTS;
+import static frc.robot.subsystems.intake.IntakeConstants.RollerConstants.ROLLERS_SPARK_CONFIG;
 
 public class RollersIOSpark implements RollersIO {
     private final SparkMax intakeMotor;

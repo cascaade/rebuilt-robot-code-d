@@ -4,41 +4,26 @@ import choreo.trajectory.SwerveSample;
 import edu.wpi.first.math.Matrix;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.geometry.Twist2d;
-import edu.wpi.first.math.kinematics.ChassisSpeeds;
-import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
-import edu.wpi.first.math.kinematics.SwerveModulePosition;
-import edu.wpi.first.math.kinematics.SwerveModuleState;
+import edu.wpi.first.math.geometry.*;
+import edu.wpi.first.math.kinematics.*;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
-import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.MutTime;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Timer;
-import edu.wpi.first.wpilibj.smartdashboard.Field2d;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import edu.wpi.first.wpilibj2.command.WaitCommand;
+import edu.wpi.first.wpilibj2.command.*;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.*;
-import frc.robot.Constants.FieldConstants;
-import frc.robot.util.*;
+import frc.robot.Constants;
+import frc.robot.RobotState;
+import frc.robot.util.OperatorDashboard;
+import frc.robot.util.SwerveMathUtil;
 import frc.robot.util.SwerveMathUtil.TranslationOutput;
 import lombok.Setter;
 import org.littletonrobotics.junction.*;
 
 import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.function.Supplier;
 
 import static edu.wpi.first.units.Units.*;
-import static frc.robot.subsystems.shooter.ShooterConstants.shooterMaxSpeed;
 import static frc.robot.subsystems.swerve.SwerveConstants.*;
 
 public class SwerveFSM extends SubsystemBase {
@@ -89,7 +74,7 @@ public class SwerveFSM extends SubsystemBase {
 
     private SwerveSample requestedSwerveSample;
 
-    public SwerveFSM (
+    public SwerveFSM(
         CommandXboxController controller,
         GyroIO gyroIO,
         SDSModuleIO flModuleIO,
@@ -102,7 +87,7 @@ public class SwerveFSM extends SubsystemBase {
         this.gyroIOInputs = new GyroIOInputsAutoLogged();
 
         //== Required Setup ==//
-        modules = new SDSSwerveModule[] {
+        modules = new SDSSwerveModule[]{
             new SDSSwerveModule("Module 0", flModuleIO),
             new SDSSwerveModule("Module 1", frModuleIO),
             new SDSSwerveModule("Module 2", blModuleIO),
@@ -339,6 +324,7 @@ public class SwerveFSM extends SubsystemBase {
 
     /**
      * Adjust {@link OrientedChassisSpeeds} based on the need to align rotationally
+     *
      * @param speeds the speeds to align
      */
     private void adjustSpeedsForPresetRotation(OrientedChassisSpeeds speeds) {
@@ -367,6 +353,7 @@ public class SwerveFSM extends SubsystemBase {
 
     /**
      * Send final {@link OrientedChassisSpeeds} for this code loop to the motors
+     *
      * @param chassisSpeeds the ChassisSpeeds to send
      */
     private void submitChassisSpeeds(
@@ -420,7 +407,8 @@ public class SwerveFSM extends SubsystemBase {
 
     /**
      * Set the raw setpoints (direction and speed) for each module
-     * @param states the states to set
+     *
+     * @param states   the states to set
      * @param optimize whether to optimize or not (find the nearest 180deg multiple of the angle)
      */
     private void setRawModuleSetpoints(SwerveModuleState[] states, boolean optimize) {
@@ -431,10 +419,11 @@ public class SwerveFSM extends SubsystemBase {
 
     /**
      * Set the setpoints of each module to a cross position
+     *
      * @param optimize whether to optimize or not (find the nearest 180deg multiple of the angle)
      */
     private void setModulesToCrossPosition(boolean optimize) {
-        setRawModuleSetpoints(new SwerveModuleState[] {
+        setRawModuleSetpoints(new SwerveModuleState[]{
             new SwerveModuleState(0, Rotation2d.fromDegrees(45)),
             new SwerveModuleState(0, Rotation2d.fromDegrees(-45)),
             new SwerveModuleState(0, Rotation2d.fromDegrees(-45)),
@@ -444,8 +433,9 @@ public class SwerveFSM extends SubsystemBase {
 
     /**
      * A command builder method for zeroing the Gyro.
-     *
+     * <p>
      * Only works when connected to the FMS.
+     *
      * @return the command to zero the gyro
      */
     public Command runZeroGyro() {

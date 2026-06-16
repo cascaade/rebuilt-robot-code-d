@@ -30,5 +30,5 @@ public interface VisionIO {
         PHOTONVISION
     }
 
-    public default void updateInputs(VisionIOInputs visionIOInputs) {};
+    public default void updateInputs(VisionIOInputs visionIOInputs) {}
 }

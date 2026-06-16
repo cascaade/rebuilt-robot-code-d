@@ -5,14 +5,10 @@
 package frc.robot;
 
 import edu.wpi.first.net.WebServer;
-import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.Filesystem;
-import edu.wpi.first.wpilibj.RobotController;
+import edu.wpi.first.wpilibj.*;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import org.littletonrobotics.junction.LogFileUtil;
-import org.littletonrobotics.junction.LoggedRobot;
-import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.*;
 import org.littletonrobotics.junction.networktables.NT4Publisher;
 import org.littletonrobotics.junction.wpilog.WPILOGReader;
 import org.littletonrobotics.junction.wpilog.WPILOGWriter;
@@ -29,23 +25,23 @@ public class Robot extends LoggedRobot {
             Constants.currentMode.equals(Constants.RobotMode.SIM) ? "SIM" : "REPLAY"
         ));
 
-        Logger.recordMetadata("EventName",      DriverStation.getEventName());
-        Logger.recordMetadata("MatchType",      DriverStation.getMatchType().toString());
-        Logger.recordMetadata("MatchNumber",    String.valueOf(DriverStation.getMatchNumber()));
-        Logger.recordMetadata("ReplayNumber",   String.valueOf(DriverStation.getReplayNumber()));
+        Logger.recordMetadata("EventName", DriverStation.getEventName());
+        Logger.recordMetadata("MatchType", DriverStation.getMatchType().toString());
+        Logger.recordMetadata("MatchNumber", String.valueOf(DriverStation.getMatchNumber()));
+        Logger.recordMetadata("ReplayNumber", String.valueOf(DriverStation.getReplayNumber()));
         Logger.recordMetadata("Alliance", DriverStation.getAlliance().isPresent() ? DriverStation.getAlliance().get().toString() : "Unknown");
         Logger.recordMetadata("AllianceStation", DriverStation.getLocation().isPresent() ? String.valueOf(DriverStation.getLocation().getAsInt()) : "Unknown");
         Logger.recordMetadata("GameSpecificMessage", DriverStation.getGameSpecificMessage());
 
         Logger.recordMetadata("StationNumber", DriverStation.getLocation().isPresent() ? String.valueOf(DriverStation.getLocation().getAsInt()) : "Unknown");
 
-        Logger.recordMetadata("FMSAttached",   String.valueOf(DriverStation.isFMSAttached()));
-        Logger.recordMetadata("DSAttached",    String.valueOf(DriverStation.isDSAttached()));
+        Logger.recordMetadata("FMSAttached", String.valueOf(DriverStation.isFMSAttached()));
+        Logger.recordMetadata("DSAttached", String.valueOf(DriverStation.isDSAttached()));
         Logger.recordMetadata("BatteryVoltage", String.format("%.2fV", RobotController.getBatteryVoltage()));
 
         if (
             Constants.currentMode.equals(Constants.RobotMode.REAL) ||
-            Constants.currentMode.equals(Constants.RobotMode.SIM)
+                Constants.currentMode.equals(Constants.RobotMode.SIM)
         ) {
             Logger.addDataReceiver(new WPILOGWriter());
             Logger.addDataReceiver(new NT4Publisher());
@@ -72,13 +68,16 @@ public class Robot extends LoggedRobot {
     }
 
     @Override
-    public void disabledInit() {}
+    public void disabledInit() {
+    }
 
     @Override
-    public void disabledPeriodic() {}
+    public void disabledPeriodic() {
+    }
 
     @Override
-    public void disabledExit() {}
+    public void disabledExit() {
+    }
 
     @Override
     public void autonomousInit() {
@@ -90,10 +89,12 @@ public class Robot extends LoggedRobot {
     }
 
     @Override
-    public void autonomousPeriodic() {}
+    public void autonomousPeriodic() {
+    }
 
     @Override
-    public void autonomousExit() {}
+    public void autonomousExit() {
+    }
 
     @Override
     public void teleopInit() {
@@ -103,10 +104,12 @@ public class Robot extends LoggedRobot {
     }
 
     @Override
-    public void teleopPeriodic() {}
+    public void teleopPeriodic() {
+    }
 
     @Override
-    public void teleopExit() {}
+    public void teleopExit() {
+    }
 
     @Override
     public void testInit() {
@@ -119,5 +122,6 @@ public class Robot extends LoggedRobot {
     }
 
     @Override
-    public void testExit() {}
+    public void testExit() {
+    }
 }

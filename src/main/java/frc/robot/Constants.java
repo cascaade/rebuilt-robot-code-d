@@ -1,34 +1,37 @@
 package frc.robot;
 
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Transform2d;
-import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.geometry.*;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.RobotBase;
 
-import static edu.wpi.first.units.Units.Volts;
+import static edu.wpi.first.units.Units.*;
 
 public class Constants {
     public static enum RobotMode {
-		/** Running on a real robot. */
-		REAL,
-	
-		/** Running a physics simulator. */
-		SIM,
-	
-		/** Replaying from a log file. */
-		REPLAY,
-	}
+        /**
+         * Running on a real robot.
+         */
+        REAL,
+
+        /**
+         * Running a physics simulator.
+         */
+        SIM,
+
+        /**
+         * Replaying from a log file.
+         */
+        REPLAY,
+    }
 
     public static final boolean tuningMode = true; // If false, ignores dashboard changes to save CPU/Network bandwidth.
     public static final boolean disableHAL = false;
 
     public static final RobotMode simMode = RobotMode.SIM;
-	public static final RobotMode currentMode = RobotBase.isReal() ? RobotMode.REAL : simMode;
+    public static final RobotMode currentMode = RobotBase.isReal() ? RobotMode.REAL : simMode;
 
     public static final Voltage NOMINAL_VOLTAGE = Volts.of(11);
 
@@ -37,8 +40,10 @@ public class Constants {
     }
 
     // https://firstfrc.blob.core.windows.net/frc2026/FieldAssets/2026-field-dimension-dwgs.pdf
+
     /**
      * Get robot's initial pose based on field type and alliance
+     *
      * @return
      */
     public static Pose2d getInitialPose() {
@@ -62,7 +67,7 @@ public class Constants {
     }
 
     public static enum FieldType {
-		ANDYMARK("andymark"), WELDED("welded");
+        ANDYMARK("andymark"), WELDED("welded");
 
         private final String jsonFolder;
 
@@ -73,7 +78,7 @@ public class Constants {
         public String getJsonFolder() {
             return jsonFolder;
         }
-	}
+    }
 
     public static final FieldType kFieldType = FieldType.ANDYMARK;
 

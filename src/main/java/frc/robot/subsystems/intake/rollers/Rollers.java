@@ -71,14 +71,11 @@ public class Rollers {
 
     private void applyStates() {
         switch (systemState) {
-            case INTAKING ->
-                rollersIO.setClosedLoop(ROLLERS_INTAKE_SPEED);
+            case INTAKING -> rollersIO.setClosedLoop(ROLLERS_INTAKE_SPEED);
 
-            case OUTTAKING ->
-                rollersIO.setClosedLoop(ROLLERS_OUTTAKE_SPEED);
+            case OUTTAKING -> rollersIO.setClosedLoop(ROLLERS_OUTTAKE_SPEED);
 
-            default ->
-                rollersIO.setOpenLoop(Volts.of(0));
+            default -> rollersIO.setOpenLoop(Volts.of(0));
         }
     }
 

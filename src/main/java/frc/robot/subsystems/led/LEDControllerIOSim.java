@@ -4,7 +4,7 @@ import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.Timer;
 import org.littletonrobotics.junction.Logger;
 
-import static frc.robot.subsystems.led.LEDConstants.*;
+import static frc.robot.subsystems.led.LEDConstants.BUFFER_LENGTH;
 
 public class LEDControllerIOSim implements LEDControllerIO {
     private final String[] buffer;
@@ -78,7 +78,7 @@ public class LEDControllerIOSim implements LEDControllerIO {
                     baseColor = colors[0];
                     fillColor = colors[1];
                 } else {
-                    baseColor = new int[] {0, 0, 0};
+                    baseColor = new int[]{0, 0, 0};
                     fillColor = colors[0];
                 }
 
@@ -151,7 +151,7 @@ public class LEDControllerIOSim implements LEDControllerIO {
                     }
 
                     double brightness = Math.pow(
-                        Math.max(0.0, 1.0 - distance / (double)(trailLength + 1)),
+                        Math.max(0.0, 1.0 - distance / (double) (trailLength + 1)),
                         1.8
                     );
 

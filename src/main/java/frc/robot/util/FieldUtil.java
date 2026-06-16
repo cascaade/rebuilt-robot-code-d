@@ -12,6 +12,7 @@ import static frc.robot.Constants.FieldConstants.FIELD_WIDTH;
 public class FieldUtil {
     /**
      * Rotate a {@link Pose2d} around the center of the field
+     *
      * @param pose The pose to rotate
      * @return The rotated pose
      */
@@ -25,6 +26,7 @@ public class FieldUtil {
 
     /**
      * Reflect a {@link Pose2d} across the center of the field
+     *
      * @param pose The pose to reflect
      * @return The reflected pose
      */

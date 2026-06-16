@@ -12,9 +12,9 @@ import frc.robot.util.TunableControlConstants;
 import static edu.wpi.first.units.Units.*;
 
 public class SwerveConstants {
-    public static final int[] turnCANIDs = { 1, 2, 3, 4 };
-    public static final int[] driveCANIDs = { 5, 6, 7, 8 };
-    public static final int[] canCoderCANIDs = { 9, 10, 11, 12 };
+    public static final int[] turnCANIDs = {1, 2, 3, 4};
+    public static final int[] driveCANIDs = {5, 6, 7, 8};
+    public static final int[] canCoderCANIDs = {9, 10, 11, 12};
     public static final int pigeonCANID = 13;
 
     public static final Angle BODY_ROTATION_ALIGN_TOLERANCE = Degrees.of(2);

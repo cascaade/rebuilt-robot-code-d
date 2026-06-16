@@ -1,6 +1,5 @@
 package frc.robot.subsystems.climb;
 
-import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.MutAngle;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -74,19 +73,19 @@ public class ClimberSubsystem extends SubsystemBase {
         BooleanSupplier negSupplier
     ) {
         return run(() -> {
-             if (posSupplier.getAsBoolean() && negSupplier.getAsBoolean()) {
-                 climbIO.setOpenLoop(Volts.of(0));
-                 Logger.recordOutput("Climber/SetpointVolts", 0);
-             } else if (posSupplier.getAsBoolean()) {
-                 climbIO.setOpenLoop(Volts.of(volts.get()));
-                 Logger.recordOutput("Climber/SetpointVolts", volts.get());
-             } else if (negSupplier.getAsBoolean()) {
-                 climbIO.setOpenLoop(Volts.of(-volts.get()));
-                 Logger.recordOutput("Climber/SetpointVolts", -volts.get());
-             } else {
-                 climbIO.setOpenLoop(Volts.of(0));
-                 Logger.recordOutput("Climber/SetpointVolts", 0);
-             }
+            if (posSupplier.getAsBoolean() && negSupplier.getAsBoolean()) {
+                climbIO.setOpenLoop(Volts.of(0));
+                Logger.recordOutput("Climber/SetpointVolts", 0);
+            } else if (posSupplier.getAsBoolean()) {
+                climbIO.setOpenLoop(Volts.of(volts.get()));
+                Logger.recordOutput("Climber/SetpointVolts", volts.get());
+            } else if (negSupplier.getAsBoolean()) {
+                climbIO.setOpenLoop(Volts.of(-volts.get()));
+                Logger.recordOutput("Climber/SetpointVolts", -volts.get());
+            } else {
+                climbIO.setOpenLoop(Volts.of(0));
+                Logger.recordOutput("Climber/SetpointVolts", 0);
+            }
         });
     }
 

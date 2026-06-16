@@ -43,7 +43,8 @@ public class VisionSubsystem extends SubsystemBase {
             || observation.pose().getY() > VisionConstants.aprilTagLayout.getFieldWidth();
     }
 
-    private record VisionStdDevs(double linear, double angular) {}
+    private record VisionStdDevs(double linear, double angular) {
+    }
 
     private VisionStdDevs calculateStandardDeviations(
         int cameraIndex,
@@ -52,7 +53,7 @@ public class VisionSubsystem extends SubsystemBase {
         double stdDevFactor = Math.pow(observation.averageTagDistance(), 2.0) / observation.tagCount();
         double linearStdDev = VisionConstants.linearStdDevBaseline * stdDevFactor;
         double angularStdDev = VisionConstants.angularStdDevBaseline * stdDevFactor;
-        
+
         if (observation.type() == PoseObservationType.MEGATAG_2) {
             linearStdDev *= VisionConstants.linearStdDevMegatag2Factor;
             angularStdDev *= VisionConstants.angularStdDevMegatag2Factor;
@@ -124,7 +125,7 @@ public class VisionSubsystem extends SubsystemBase {
             processCameraPoseObservation(
                 cameraIndex,
                 observation,
-                tagPoses, 
+                tagPoses,
                 robotPoses,
                 robotPosesAccepted,
                 robotPosesRejected
@@ -148,7 +149,7 @@ public class VisionSubsystem extends SubsystemBase {
             "Vision/Camera" + Integer.toString(cameraIndex) + "/RobotPosesRejected",
             robotPosesRejected.toArray(new Pose3d[0])
         );
-        
+
         allTagPoses.addAll(tagPoses);
         allRobotPoses.addAll(robotPoses);
         allRobotPosesAccepted.addAll(robotPosesAccepted);

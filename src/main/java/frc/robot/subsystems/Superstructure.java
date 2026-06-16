@@ -214,8 +214,8 @@ public class Superstructure extends SubsystemBase {
 
     public Command shootCommand() {
         return this.startEnd(
-                () -> setWantedSuperState(WantedSuperState.SHOOT),
-                () -> setWantedSuperState(WantedSuperState.DRIVE)
+            () -> setWantedSuperState(WantedSuperState.SHOOT),
+            () -> setWantedSuperState(WantedSuperState.DRIVE)
         ).withName("SuperstructureShoot");
     }
 

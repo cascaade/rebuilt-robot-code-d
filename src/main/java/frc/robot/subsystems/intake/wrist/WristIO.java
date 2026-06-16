@@ -1,11 +1,7 @@
 package frc.robot.subsystems.intake.wrist;
 
 import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.units.measure.Angle;
-import edu.wpi.first.units.measure.MutAngularVelocity;
-import edu.wpi.first.units.measure.MutCurrent;
-import edu.wpi.first.units.measure.MutVoltage;
-import edu.wpi.first.units.measure.Voltage;
+import edu.wpi.first.units.measure.*;
 import org.littletonrobotics.junction.AutoLog;
 
 import static edu.wpi.first.units.Units.*;
@@ -15,7 +11,7 @@ public interface WristIO {
     public static class WristIOInputs {
         public Rotation2d position = new Rotation2d();
         public MutAngularVelocity velocity = RadiansPerSecond.mutable(0);
-        
+
         public MutVoltage appliedVolts = Volts.mutable(0);
         public MutCurrent currentAmps = Amps.mutable(0);
     }

@@ -10,7 +10,7 @@ import frc.robot.subsystems.intake.wrist.WristIO;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
 
-import static edu.wpi.first.units.Units.Seconds;
+import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.intake.IntakeConstants.WristConstants.WRIST_PULSE_DEPLOY_DURATION;
 import static frc.robot.subsystems.intake.IntakeConstants.WristConstants.WRIST_PULSE_STOW_DURATION;
 

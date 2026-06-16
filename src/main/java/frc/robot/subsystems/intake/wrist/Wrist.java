@@ -103,14 +103,11 @@ public class Wrist {
 
     private void applyStates() {
         switch (systemState) {
-            case STOWING ->
-                moveToPosition(WRIST_STOWED_SETPOINT);
+            case STOWING -> moveToPosition(WRIST_STOWED_SETPOINT);
 
-            case DEPLOYING ->
-                moveToPosition(WRIST_DEPLOYED_SETPOINT);
+            case DEPLOYING -> moveToPosition(WRIST_DEPLOYED_SETPOINT);
 
-            case HOMING ->
-                wristIO.setOpenLoop(WRIST_HOMING_VOLTAGE);
+            case HOMING -> wristIO.setOpenLoop(WRIST_HOMING_VOLTAGE);
 
             default -> wristIO.setOpenLoop(Volts.of(0));
         }

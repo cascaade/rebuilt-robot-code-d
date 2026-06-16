@@ -7,8 +7,7 @@ import edu.wpi.first.units.measure.Distance;
 import java.util.Map;
 import java.util.TreeMap;
 
-import static edu.wpi.first.units.Units.Meters;
-import static edu.wpi.first.units.Units.RadiansPerSecond;
+import static edu.wpi.first.units.Units.*;
 
 /**
  * A lookup-table that linearly links shooter distance and required speed

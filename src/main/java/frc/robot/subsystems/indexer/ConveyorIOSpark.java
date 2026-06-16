@@ -1,16 +1,15 @@
 package frc.robot.subsystems.indexer;
 
 import com.revrobotics.RelativeEncoder;
-import com.revrobotics.spark.ClosedLoopSlot;
+import com.revrobotics.spark.*;
 import com.revrobotics.spark.SparkBase.ControlType;
-import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.SparkMax;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Voltage;
 
 import static edu.wpi.first.units.Units.*;
-import static frc.robot.subsystems.indexer.IndexerConstants.ConveyorConstants.*;
+import static frc.robot.subsystems.indexer.IndexerConstants.ConveyorConstants.CONVEYOR_CONTROL_CONSTANTS;
+import static frc.robot.subsystems.indexer.IndexerConstants.ConveyorConstants.CONVEYOR_SPARK_CONFIG;
 
 public class ConveyorIOSpark implements ConveyorIO {
     private final SparkMax conveyorMotor;
