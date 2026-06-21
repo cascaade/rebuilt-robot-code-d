@@ -186,8 +186,8 @@ public class RobotContainer {
     }
 
     private void configureBindings() {
-        controller.leftBumper().whileTrue(superstructure.intakeCommand());
-        controller.rightTrigger().whileTrue(superstructure.shootCommand());
+        controller.leftBumper().or(controller.a()).whileTrue(superstructure.intakeCommand());
+        controller.rightTrigger().or(controller.b()).whileTrue(superstructure.shootCommand());
     }
 
     public void testPeriodic() {
