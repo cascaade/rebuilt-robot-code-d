@@ -15,7 +15,7 @@ import java.util.function.Supplier;
 import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.shooter.ShooterConstants.SHOOTER_SPEED_TOLERANCE;
 
-public class ShooterFSM extends SubsystemBase {
+public class ShooterSubsystem extends SubsystemBase {
     public enum WantedState {
         IDLE,
         RESPONSIVE,
@@ -39,7 +39,7 @@ public class ShooterFSM extends SubsystemBase {
     private final ShooterIO[] shooterIOs;
     private final ShooterIOInputsAutoLogged[] shooterIOInputs;
 
-    public ShooterFSM(ShooterIO shooterIOa, ShooterIO shooterIOb, ShooterIO shooterIOc, Supplier<Pose2d> robotPoseSupplier) {
+    public ShooterSubsystem(ShooterIO shooterIOa, ShooterIO shooterIOb, ShooterIO shooterIOc, Supplier<Pose2d> robotPoseSupplier) {
         this.shooterIOs = new ShooterIO[]{shooterIOa, shooterIOb, shooterIOc};
         this.robotPoseSupplier = robotPoseSupplier;
 

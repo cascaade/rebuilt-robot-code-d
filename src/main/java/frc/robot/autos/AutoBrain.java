@@ -8,7 +8,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import frc.robot.subsystems.Superstructure;
 import frc.robot.subsystems.Superstructure.WantedSuperState;
-import frc.robot.subsystems.swerve.SwerveFSM;
+import frc.robot.subsystems.swerve.SwerveSubsystem;
 import frc.robot.util.FieldUtil;
 import frc.robot.util.OperatorDashboard;
 
@@ -18,12 +18,12 @@ public class AutoBrain {
     private final AutoFactory autoFactory;
 
     private final Superstructure superstructure;
-    private final SwerveFSM swerveSubsystem;
+    private final SwerveSubsystem swerveSubsystem;
 
     private AutoRoutine cachedAuto;
     private String autoThatIsCached;
 
-    public AutoBrain(Superstructure superstructure, SwerveFSM swerveSubsystem) {
+    public AutoBrain(Superstructure superstructure, SwerveSubsystem swerveSubsystem) {
         this.superstructure = superstructure;
         this.swerveSubsystem = swerveSubsystem;
 

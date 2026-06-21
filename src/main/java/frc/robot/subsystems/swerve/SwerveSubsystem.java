@@ -26,7 +26,7 @@ import java.util.Arrays;
 import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.swerve.SwerveConstants.*;
 
-public class SwerveFSM extends SubsystemBase {
+public class SwerveSubsystem extends SubsystemBase {
     public enum WantedState {
         STOP,
         SYS_ID,
@@ -74,7 +74,7 @@ public class SwerveFSM extends SubsystemBase {
 
     private SwerveSample requestedSwerveSample;
 
-    public SwerveFSM(
+    public SwerveSubsystem(
         CommandXboxController controller,
         GyroIO gyroIO,
         SDSModuleIO flModuleIO,

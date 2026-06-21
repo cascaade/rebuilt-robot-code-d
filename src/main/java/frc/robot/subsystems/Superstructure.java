@@ -7,10 +7,10 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.RobotState;
 import frc.robot.subsystems.indexer.IndexerSubsystem;
-import frc.robot.subsystems.intake.IntakeFSM;
+import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.led.LEDSubsystem;
-import frc.robot.subsystems.shooter.ShooterFSM;
-import frc.robot.subsystems.swerve.SwerveFSM;
+import frc.robot.subsystems.shooter.ShooterSubsystem;
+import frc.robot.subsystems.swerve.SwerveSubsystem;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
 
@@ -42,17 +42,17 @@ public class Superstructure extends SubsystemBase {
     private boolean homeCompleted = false;
     private SwerveSample requestedSwerveSample = null;
 
-    private final SwerveFSM swerveSubsystem;
-    private final IntakeFSM intakeSubsystem;
+    private final SwerveSubsystem swerveSubsystem;
+    private final IntakeSubsystem intakeSubsystem;
     private final IndexerSubsystem indexerSubsystem;
-    private final ShooterFSM shooterSubsystem;
+    private final ShooterSubsystem shooterSubsystem;
     private final LEDSubsystem ledSubsystem;
 
     public Superstructure(
-        SwerveFSM swerveSubsystem,
-        IntakeFSM intakeSubsystem,
+        SwerveSubsystem swerveSubsystem,
+        IntakeSubsystem intakeSubsystem,
         IndexerSubsystem indexerSubsystem,
-        ShooterFSM shooterSubsystem,
+        ShooterSubsystem shooterSubsystem,
         LEDSubsystem ledSubsystem
     ) {
         this.swerveSubsystem = swerveSubsystem;
@@ -106,7 +106,7 @@ public class Superstructure extends SubsystemBase {
     }
 
     private void applyStates() {
-        ShooterFSM.WantedState shooterState = RobotState.getInstance().isOutsideAllianceZone() ? ShooterFSM.WantedState.PASS : ShooterFSM.WantedState.RESPONSIVE;
+        ShooterSubsystem.WantedState shooterState = RobotState.getInstance().isOutsideAllianceZone() ? ShooterSubsystem.WantedState.PASS : ShooterSubsystem.WantedState.RESPONSIVE;
         LEDSubsystem.WantedState ledState = LEDSubsystem.WantedState.DISPLAY_OFF;
 
         swerveSubsystem.requestFollowTrajectory(requestedSwerveSample);
@@ -114,57 +114,57 @@ public class Superstructure extends SubsystemBase {
         switch (currentSuperState) {
             case DRIVE -> {
                 if (DriverStation.isAutonomousEnabled()) {
-                    swerveSubsystem.setWantedState(SwerveFSM.WantedState.TRAJECTORY);
-                    shooterState = ShooterFSM.WantedState.RESPONSIVE;
+                    swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.TRAJECTORY);
+                    shooterState = ShooterSubsystem.WantedState.RESPONSIVE;
                     ledState = LEDSubsystem.WantedState.AUTONOMOUS;
                 } else {
-                    swerveSubsystem.setWantedState(SwerveFSM.WantedState.TELEOP);
+                    swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.TELEOP);
                     ledState = LEDSubsystem.WantedState.TELEOP;
                 }
 
-                intakeSubsystem.setWantedState(IntakeFSM.WantedState.IDLE);
+                intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.IDLE);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
             }
             case INTAKE -> {
                 if (DriverStation.isAutonomousEnabled()) {
-                    swerveSubsystem.setWantedState(SwerveFSM.WantedState.TRAJECTORY);
+                    swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.TRAJECTORY);
                 } else {
-                    swerveSubsystem.setWantedState(SwerveFSM.WantedState.TELEOP);
+                    swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.TELEOP);
                 }
 
-                intakeSubsystem.setWantedState(IntakeFSM.WantedState.INTAKE);
+                intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.INTAKE);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.REVERSE);
                 ledState = LEDSubsystem.WantedState.INTAKING;
             }
             case AIMING_HUB -> {
-                swerveSubsystem.setWantedState(SwerveFSM.WantedState.AIM_HUB);
-                intakeSubsystem.setWantedState(IntakeFSM.WantedState.IDLE);
+                swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.AIM_HUB);
+                intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.IDLE);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
                 ledState = LEDSubsystem.WantedState.AIMING_HUB;
             }
             case SHOOTING -> {
                 if (RobotState.getInstance().isOutsideAllianceZone()) {
-                    swerveSubsystem.setWantedState(SwerveFSM.WantedState.AIM_PASS);
-                    intakeSubsystem.setWantedState(IntakeFSM.WantedState.INTAKE);
+                    swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.AIM_PASS);
+                    intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.INTAKE);
                     ledState = LEDSubsystem.WantedState.PASSING;
                 } else {
-                    swerveSubsystem.setWantedState(SwerveFSM.WantedState.CROSS);
-                    intakeSubsystem.setWantedState(IntakeFSM.WantedState.PULSE);
+                    swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.CROSS);
+                    intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.PULSE);
                     ledState = LEDSubsystem.WantedState.SHOOT;
                 }
 
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.FEED);
             }
             case PROTECTED -> {
-                swerveSubsystem.setWantedState(SwerveFSM.WantedState.CROSS);
-                intakeSubsystem.setWantedState(IntakeFSM.WantedState.IDLE);
+                swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.CROSS);
+                intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.IDLE);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
             }
             case HOMING -> {
-                swerveSubsystem.setWantedState(SwerveFSM.WantedState.STOP);
-                intakeSubsystem.setWantedState(IntakeFSM.WantedState.HOME);
+                swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.STOP);
+                intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.HOME);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
-                shooterState = ShooterFSM.WantedState.IDLE;
+                shooterState = ShooterSubsystem.WantedState.IDLE;
                 ledState = LEDSubsystem.WantedState.HOMING;
             }
             case DISABLED -> {
@@ -178,10 +178,10 @@ public class Superstructure extends SubsystemBase {
                     ledState = LEDSubsystem.WantedState.DISCONNECTED;
                 }
 
-                swerveSubsystem.setWantedState(SwerveFSM.WantedState.STOP);
-                intakeSubsystem.setWantedState(IntakeFSM.WantedState.IDLE);
+                swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.STOP);
+                intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.IDLE);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
-                shooterSubsystem.setWantedState(ShooterFSM.WantedState.IDLE);
+                shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.IDLE);
                 ledSubsystem.setWantedState(ledState);
                 return;
             }

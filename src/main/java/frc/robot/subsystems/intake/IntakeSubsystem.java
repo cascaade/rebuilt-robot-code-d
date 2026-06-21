@@ -14,7 +14,7 @@ import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.intake.IntakeConstants.WristConstants.WRIST_PULSE_DEPLOY_DURATION;
 import static frc.robot.subsystems.intake.IntakeConstants.WristConstants.WRIST_PULSE_STOW_DURATION;
 
-public class IntakeFSM extends SubsystemBase {
+public class IntakeSubsystem extends SubsystemBase {
     public enum WantedState {
         IDLE,
         HOME,
@@ -42,7 +42,7 @@ public class IntakeFSM extends SubsystemBase {
     private final Wrist wrist;
     private final Rollers rollers;
 
-    public IntakeFSM(WristIO wristIO, RollersIO rollersIO) {
+    public IntakeSubsystem(WristIO wristIO, RollersIO rollersIO) {
         wrist = new Wrist(wristIO);
         rollers = new Rollers(rollersIO);
     }

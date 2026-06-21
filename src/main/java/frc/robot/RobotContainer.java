@@ -14,7 +14,7 @@ import frc.robot.subsystems.Superstructure.WantedSuperState;
 import frc.robot.subsystems.indexer.*;
 import frc.robot.subsystems.intake.IntakeConstants.RollerConstants;
 import frc.robot.subsystems.intake.IntakeConstants.WristConstants;
-import frc.robot.subsystems.intake.IntakeFSM;
+import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.intake.rollers.RollersIO;
 import frc.robot.subsystems.intake.rollers.RollersIOSpark;
 import frc.robot.subsystems.intake.wrist.WristIO;
@@ -28,10 +28,10 @@ import frc.robot.subsystems.vision.*;
 public class RobotContainer {
     private final CommandXboxController controller;
 
-    private final SwerveFSM swerveSubsystem;
-    private final ShooterFSM shooterSubsystem;
+    private final SwerveSubsystem swerveSubsystem;
+    private final ShooterSubsystem shooterSubsystem;
     private final IndexerSubsystem indexerSubsystem;
-    private final IntakeFSM intakeSubsystem;
+    private final IntakeSubsystem intakeSubsystem;
     private final LEDSubsystem ledSubsystem;
     private final VisionSubsystem visionSubsystem;
 
@@ -49,7 +49,7 @@ public class RobotContainer {
 
         switch (Constants.currentMode) {
             case REAL:
-                swerveSubsystem = new SwerveFSM(
+                swerveSubsystem = new SwerveSubsystem(
                     controller,
                     new GyroIOPigeon(),
                     new SDSModuleIOSpark(0),
@@ -57,7 +57,7 @@ public class RobotContainer {
                     new SDSModuleIOSpark(2),
                     new SDSModuleIOSpark(3)
                 );
-                shooterSubsystem = new ShooterFSM(
+                shooterSubsystem = new ShooterSubsystem(
                     new ShooterIOTalon(ShooterConstants.shooterLMotorCANID),
                     new ShooterIOTalon(ShooterConstants.shooterMMotorCANID),
                     new ShooterIOTalon(ShooterConstants.shooterRMotorCANID),
@@ -67,7 +67,7 @@ public class RobotContainer {
                     new ConveyorIOSpark(ShooterConstants.feederMotorCANID),
                     new KickerIOSpark(ShooterConstants.indexMotorCANID)
                 );
-                intakeSubsystem = new IntakeFSM(
+                intakeSubsystem = new IntakeSubsystem(
                     new WristIOSpark(WristConstants.WRIST_CAN_ID),
                     new RollersIOSpark(RollerConstants.ROLLERS_CAN_ID)
                 );
@@ -80,7 +80,7 @@ public class RobotContainer {
                 );
                 break;
             case SIM:
-                swerveSubsystem = new SwerveFSM(
+                swerveSubsystem = new SwerveSubsystem(
                     controller,
                     new GyroIO() {
                     },
@@ -100,7 +100,7 @@ public class RobotContainer {
                     new VisionIO() {
                     }
                 );
-                shooterSubsystem = new ShooterFSM(
+                shooterSubsystem = new ShooterSubsystem(
                     new ShooterIOSim(),
                     new ShooterIOSim(),
                     new ShooterIOSim(),
@@ -112,7 +112,7 @@ public class RobotContainer {
                     new KickerIO() {
                     }
                 );
-                intakeSubsystem = new IntakeFSM(
+                intakeSubsystem = new IntakeSubsystem(
                     new WristIO() {
                     },
                     new RollersIO() {
@@ -120,7 +120,7 @@ public class RobotContainer {
                 );
                 break;
             default:
-                swerveSubsystem = new SwerveFSM(
+                swerveSubsystem = new SwerveSubsystem(
                     controller,
                     new GyroIO() {
                     },
@@ -144,7 +144,7 @@ public class RobotContainer {
                     new VisionIO() {
                     }
                 );
-                shooterSubsystem = new ShooterFSM(
+                shooterSubsystem = new ShooterSubsystem(
                     new ShooterIO() {
                     },
                     new ShooterIO() {
@@ -159,7 +159,7 @@ public class RobotContainer {
                     new KickerIO() {
                     }
                 );
-                intakeSubsystem = new IntakeFSM(
+                intakeSubsystem = new IntakeSubsystem(
                     new WristIO() {
                     },
                     new RollersIO() {
