@@ -7,7 +7,9 @@ package frc.robot;
 import edu.wpi.first.wpilibj.Preferences;
 import edu.wpi.first.wpilibj2.command.*;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.Constants.RobotMode;
 import frc.robot.autos.AutoBrain;
 import frc.robot.subsystems.Superstructure;
 import frc.robot.subsystems.Superstructure.WantedSuperState;
@@ -186,8 +188,15 @@ public class RobotContainer {
     }
 
     private void configureBindings() {
-        controller.leftBumper().or(controller.a()).whileTrue(superstructure.intakeCommand());
-        controller.rightTrigger().or(controller.b()).whileTrue(superstructure.shootCommand());
+        if (Constants.currentMode == RobotMode.REAL) {
+            controller.leftBumper().or(controller.a()).whileTrue(superstructure.intakeCommand());
+            controller.rightTrigger().or(controller.b()).whileTrue(superstructure.shootCommand());
+        } else if (Constants.currentMode == RobotMode.SYS_ID) {
+            controller.a().whileTrue(intakeSubsystem.getRollers().getSysIdRoutine().dynamic(Direction.kForward));
+            controller.b().whileTrue(intakeSubsystem.getRollers().getSysIdRoutine().dynamic(Direction.kReverse));
+//            controller.x().whileTrue(intakeSubsystem.getWrist().getSysIdRoutine().dynamic(Direction.kForward));
+//            controller.y().whileTrue(intakeSubsystem.getWrist().getSysIdRoutine().dynamic(Direction.kReverse));
+        }
     }
 
     public void testPeriodic() {

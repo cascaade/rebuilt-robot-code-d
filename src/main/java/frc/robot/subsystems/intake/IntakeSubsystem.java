@@ -7,6 +7,7 @@ import frc.robot.subsystems.intake.rollers.Rollers;
 import frc.robot.subsystems.intake.rollers.RollersIO;
 import frc.robot.subsystems.intake.wrist.Wrist;
 import frc.robot.subsystems.intake.wrist.WristIO;
+import lombok.Getter;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
 
@@ -39,8 +40,8 @@ public class IntakeSubsystem extends SubsystemBase {
     private WantedState previousWantedState = WantedState.IDLE;
     private SystemState systemState = SystemState.IDLING;
 
-    private final Wrist wrist;
-    private final Rollers rollers;
+    @Getter private final Wrist wrist;
+    @Getter private final Rollers rollers;
 
     public IntakeSubsystem(WristIO wristIO, RollersIO rollersIO) {
         wrist = new Wrist(wristIO);

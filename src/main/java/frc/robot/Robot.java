@@ -21,9 +21,7 @@ public class Robot extends LoggedRobot {
     public Robot() {
         Logger.recordMetadata("Robot", "CompBot");
         Logger.recordMetadata("Season", "2026 REBUILT");
-        Logger.recordMetadata("RobotMode", Constants.currentMode.equals(Constants.RobotMode.REAL) ? "REAL" : (
-            Constants.currentMode.equals(Constants.RobotMode.SIM) ? "SIM" : "REPLAY"
-        ));
+        Logger.recordMetadata("RobotMode", Constants.currentMode.name());
 
         Logger.recordMetadata("EventName", DriverStation.getEventName());
         Logger.recordMetadata("MatchType", DriverStation.getMatchType().toString());

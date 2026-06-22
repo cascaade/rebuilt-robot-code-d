@@ -1,24 +1,30 @@
 package frc.robot.subsystems.intake.rollers;
 
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Timer;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import lombok.Getter;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
 
 import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.intake.IntakeConstants.RollerConstants.*;
 
-public class Rollers {
+public class Rollers extends SubsystemBase {
     public enum WantedState {
         IDLE,
         INTAKE,
-        OUTTAKE
+        OUTTAKE,
+        SYS_ID
     }
 
     private enum SystemState {
         IDLING,
         INTAKING,
         OUTTAKING,
-        JAMMED
+        JAMMED,
+        SYS_ID
     }
 
     @Setter
@@ -28,11 +34,18 @@ public class Rollers {
 
     private double rollersJamTimestamp = Double.NaN;
 
+    @Getter
+    private final SysIdRoutine sysIdRoutine;
+
     private final RollersIO rollersIO;
     private final RollersIOInputsAutoLogged rollersIOInputs = new RollersIOInputsAutoLogged();
 
     public Rollers(RollersIO rollersIO) {
         this.rollersIO = rollersIO;
+        this.sysIdRoutine = new SysIdRoutine(
+            new SysIdRoutine.Config(),
+            new SysIdRoutine.Mechanism(rollersIO::setOpenLoop, null, this)
+        );
     }
 
     private SystemState handleStateTransitions() {
@@ -63,6 +76,10 @@ public class Rollers {
 
                 return SystemState.OUTTAKING;
             }
+            case SYS_ID -> {
+                if (DriverStation.isTestEnabled()) return SystemState.SYS_ID;
+                else return SystemState.IDLING;
+            }
             default -> {
                 return SystemState.IDLING;
             }
@@ -74,6 +91,8 @@ public class Rollers {
             case INTAKING -> rollersIO.setClosedLoop(ROLLERS_INTAKE_SPEED);
 
             case OUTTAKING -> rollersIO.setClosedLoop(ROLLERS_OUTTAKE_SPEED);
+
+            case SYS_ID -> {}
 
             default -> rollersIO.setOpenLoop(Volts.of(0));
         }

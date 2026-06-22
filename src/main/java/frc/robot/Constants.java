@@ -16,6 +16,8 @@ public class Constants {
          */
         REAL,
 
+        SYS_ID,
+
         /**
          * Running a physics simulator.
          */
