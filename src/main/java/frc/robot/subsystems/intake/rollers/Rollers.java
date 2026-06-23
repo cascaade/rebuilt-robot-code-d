@@ -81,6 +81,7 @@ public class Rollers extends SubsystemBase {
                 else return SystemState.IDLING;
             }
             default -> {
+                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
                 return SystemState.IDLING;
             }
         }
@@ -94,7 +95,10 @@ public class Rollers extends SubsystemBase {
 
             case SYS_ID -> {}
 
-            default -> rollersIO.setOpenLoop(Volts.of(0));
+            default -> {
+                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+                rollersIO.setOpenLoop(Volts.of(0));
+            }
         }
     }
 

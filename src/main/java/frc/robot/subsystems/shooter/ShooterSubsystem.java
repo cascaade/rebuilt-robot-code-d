@@ -57,6 +57,7 @@ public class ShooterSubsystem extends SubsystemBase {
                 return SystemState.PASSING;
             }
             default -> {
+                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
                 return SystemState.IDLING;
             }
         }
@@ -79,6 +80,7 @@ public class ShooterSubsystem extends SubsystemBase {
             }
 
             default -> {
+                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
                 targetVelocity.mut_replace(Double.NaN, RadiansPerSecond);
 
                 for (ShooterIO shooterIO : shooterIOs)

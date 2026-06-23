@@ -18,7 +18,8 @@ public class Wrist {
         IDLE,
         STOW,
         DEPLOY,
-        HOME
+        HOME,
+        SYS_ID
     }
 
     private enum SystemState {
@@ -26,7 +27,8 @@ public class Wrist {
         STOWING,
         DEPLOYING,
         HOMING,
-        BROKEN
+        BROKEN,
+        SYS_ID
     }
 
     @Setter
@@ -96,6 +98,7 @@ public class Wrist {
                 return SystemState.HOMING;
             }
             default -> {
+                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
                 return SystemState.IDLING;
             }
         }
@@ -109,7 +112,10 @@ public class Wrist {
 
             case HOMING -> wristIO.setOpenLoop(WRIST_HOMING_VOLTAGE);
 
-            default -> wristIO.setOpenLoop(Volts.of(0));
+            default -> {
+                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+                wristIO.setOpenLoop(Volts.of(0));
+            }
         }
     }
 

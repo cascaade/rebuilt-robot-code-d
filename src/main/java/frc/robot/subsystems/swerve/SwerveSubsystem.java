@@ -139,6 +139,7 @@ public class SwerveSubsystem extends SubsystemBase {
                 return SystemState.CROSSED;
             }
             default -> {
+                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
                 return SystemState.STOPPED;
             }
         }
@@ -240,7 +241,7 @@ public class SwerveSubsystem extends SubsystemBase {
                 setModulesToCrossPosition(false);
             }
             default -> {
-
+                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
             }
         }
     }

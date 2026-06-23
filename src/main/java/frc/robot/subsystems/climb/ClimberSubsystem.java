@@ -164,6 +164,7 @@ public class ClimberSubsystem extends SubsystemBase {
                 return SystemState.LOCKED;
             }
             default -> {
+                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
                 return SystemState.IDLING;
             }
         }
@@ -175,6 +176,10 @@ public class ClimberSubsystem extends SubsystemBase {
             case HOMING -> climbIO.setOpenLoop(CLIMBER_HOMING_VOLTAGE);
             case MOVING_TO_POSITION -> {
                 climbIO.setClosedLoop(setpointPosition);
+            }
+            default -> {
+                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+                climbIO.setOpenLoop(Volts.of(0));
             }
         }
     }

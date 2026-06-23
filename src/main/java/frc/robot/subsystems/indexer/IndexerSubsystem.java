@@ -48,6 +48,7 @@ public class IndexerSubsystem extends SubsystemBase {
                 return SystemState.REVERSING;
             }
             default -> {
+                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
                 return SystemState.IDLING;
             }
         }
@@ -66,6 +67,7 @@ public class IndexerSubsystem extends SubsystemBase {
             }
 
             default -> {
+                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
                 conveyorIO.setOpenLoop(Volts.of(0));
                 kickerIO.setOpenLoop(Volts.of(0));
             }

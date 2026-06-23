@@ -86,6 +86,7 @@ public class IntakeSubsystem extends SubsystemBase {
                 return SystemState.STOWING;
             }
             default -> {
+                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
                 return SystemState.IDLING;
             }
         }
@@ -127,6 +128,7 @@ public class IntakeSubsystem extends SubsystemBase {
                 wrist.setWantedState(Wrist.WantedState.STOW);
             }
             default -> {
+                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
                 rollers.setWantedState(Rollers.WantedState.IDLE);
                 wrist.setWantedState(Wrist.WantedState.IDLE);
             }

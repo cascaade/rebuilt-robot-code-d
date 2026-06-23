@@ -100,6 +100,9 @@ public class Superstructure extends SubsystemBase {
                 setWantedSuperState(WantedSuperState.DRIVE);
                 return CurrentSuperState.DRIVE;
             }
+            default -> {
+                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedSuperState);
+            }
         }
 
         return CurrentSuperState.DRIVE;
@@ -184,6 +187,9 @@ public class Superstructure extends SubsystemBase {
                 shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.IDLE);
                 ledSubsystem.setWantedState(ledState);
                 return;
+            }
+            default -> {
+                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), currentSuperState);
             }
         }
 
