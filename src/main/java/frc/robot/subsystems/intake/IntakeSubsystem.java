@@ -22,7 +22,8 @@ public class IntakeSubsystem extends SubsystemBase {
         INTAKE,
         OUTTAKE,
         PULSE,
-        STOW
+        STOW,
+        SYS_ID
     }
 
     private enum SystemState {
@@ -32,7 +33,8 @@ public class IntakeSubsystem extends SubsystemBase {
         INTAKING,
         OUTTAKING,
         PULSING,
-        STOWING
+        STOWING,
+        SYS_ID
     }
 
     @Setter
@@ -85,6 +87,9 @@ public class IntakeSubsystem extends SubsystemBase {
             case STOW -> {
                 return SystemState.STOWING;
             }
+            case SYS_ID -> {
+                return SystemState.SYS_ID;
+            }
             default -> {
                 System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
                 return SystemState.IDLING;
@@ -126,6 +131,10 @@ public class IntakeSubsystem extends SubsystemBase {
             case STOWING -> {
                 rollers.setWantedState(Rollers.WantedState.IDLE);
                 wrist.setWantedState(Wrist.WantedState.STOW);
+            }
+            case SYS_ID -> {
+                rollers.setWantedState(Rollers.WantedState.SYS_ID);
+                wrist.setWantedState(Wrist.WantedState.SYS_ID);
             }
             default -> {
                 System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);

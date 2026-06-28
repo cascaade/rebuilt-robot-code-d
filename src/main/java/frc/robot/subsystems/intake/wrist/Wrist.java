@@ -4,16 +4,19 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Timer;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants;
 import frc.robot.Constants.RobotMode;
 import frc.robot.util.MotorAnalysis;
+import lombok.Getter;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
 
 import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.intake.IntakeConstants.WristConstants.*;
 
-public class Wrist {
+public class Wrist extends SubsystemBase {
     public enum WantedState {
         IDLE,
         STOW,
@@ -39,11 +42,18 @@ public class Wrist {
     private double wristHomeTimestamp = Double.NaN;
     private boolean isWristHomed = false;
 
+    @Getter
+    private final SysIdRoutine sysIdRoutine;
+
     private final WristIO wristIO;
     private final WristIOInputsAutoLogged wristIOInputs = new WristIOInputsAutoLogged();
 
     public Wrist(WristIO wristIO) {
         this.wristIO = wristIO;
+        this.sysIdRoutine = new SysIdRoutine(
+            new SysIdRoutine.Config(),
+            new SysIdRoutine.Mechanism(wristIO::setOpenLoop, null, this)
+        );
     }
 
     private SystemState handleStateTransitions() {
@@ -97,6 +107,9 @@ public class Wrist {
 
                 return SystemState.HOMING;
             }
+            case SYS_ID -> {
+                return SystemState.SYS_ID;
+            }
             default -> {
                 System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
                 return SystemState.IDLING;
@@ -111,6 +124,8 @@ public class Wrist {
             case DEPLOYING -> moveToPosition(WRIST_DEPLOYED_SETPOINT);
 
             case HOMING -> wristIO.setOpenLoop(WRIST_HOMING_VOLTAGE);
+
+            case SYS_ID -> {}
 
             default -> {
                 System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);

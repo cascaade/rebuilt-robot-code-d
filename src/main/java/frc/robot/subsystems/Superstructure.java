@@ -21,7 +21,8 @@ public class Superstructure extends SubsystemBase {
         DRIVE,
         INTAKE,
         SHOOT,
-        PROTECTED
+        PROTECTED,
+        SYS_ID
     }
 
     public enum CurrentSuperState {
@@ -31,7 +32,8 @@ public class Superstructure extends SubsystemBase {
         INTAKE,
         AIMING_HUB,
         SHOOTING,
-        PROTECTED
+        PROTECTED,
+        SYS_ID
     }
 
     @Setter
@@ -99,6 +101,9 @@ public class Superstructure extends SubsystemBase {
                 homeCompleted = true;
                 setWantedSuperState(WantedSuperState.DRIVE);
                 return CurrentSuperState.DRIVE;
+            }
+            case SYS_ID -> {
+                return CurrentSuperState.SYS_ID;
             }
             default -> {
                 System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedSuperState);
@@ -187,6 +192,13 @@ public class Superstructure extends SubsystemBase {
                 shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.IDLE);
                 ledSubsystem.setWantedState(ledState);
                 return;
+            }
+            case SYS_ID -> {
+                swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.SYS_ID);
+                intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.SYS_ID);
+//                indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.SYS_ID);
+//                shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.SYS_ID);
+//                ledSubsystem.setWantedState(LEDSubsystem.WantedState.SYS_ID);
             }
             default -> {
                 System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), currentSuperState);

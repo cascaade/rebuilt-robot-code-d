@@ -194,8 +194,8 @@ public class RobotContainer {
         } else if (Constants.currentMode == RobotMode.SYS_ID) {
             controller.a().whileTrue(intakeSubsystem.getRollers().getSysIdRoutine().dynamic(Direction.kForward));
             controller.b().whileTrue(intakeSubsystem.getRollers().getSysIdRoutine().dynamic(Direction.kReverse));
-//            controller.x().whileTrue(intakeSubsystem.getWrist().getSysIdRoutine().dynamic(Direction.kForward));
-//            controller.y().whileTrue(intakeSubsystem.getWrist().getSysIdRoutine().dynamic(Direction.kReverse));
+            controller.x().whileTrue(intakeSubsystem.getWrist().getSysIdRoutine().dynamic(Direction.kForward));
+            controller.y().whileTrue(intakeSubsystem.getWrist().getSysIdRoutine().dynamic(Direction.kReverse));
         }
     }
 
