@@ -3,9 +3,11 @@ package frc.robot.subsystems.shooter;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.units.measure.MutAngularVelocity;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.RobotState;
 import frc.robot.subsystems.shooter.ShooterIO.ShooterIOInputs;
 import frc.robot.util.ShooterLUT;
+import lombok.Getter;
 import lombok.Setter;
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
@@ -19,13 +21,15 @@ public class ShooterSubsystem extends SubsystemBase {
     public enum WantedState {
         IDLE,
         RESPONSIVE,
-        PASS
+        PASS,
+        SYS_ID
     }
 
     private enum SystemState {
         IDLING,
         RESPONDING,
-        PASSING
+        PASSING,
+        SYS_ID
     }
 
     @Setter
@@ -35,6 +39,9 @@ public class ShooterSubsystem extends SubsystemBase {
 
     private final Supplier<Pose2d> robotPoseSupplier;
     private final MutAngularVelocity targetVelocity = RadiansPerSecond.mutable(0);
+
+    @Getter
+    private final SysIdRoutine[] sysIdRoutines;
 
     private final ShooterIO[] shooterIOs;
     private final ShooterIOInputsAutoLogged[] shooterIOInputs;
@@ -46,6 +53,20 @@ public class ShooterSubsystem extends SubsystemBase {
         this.shooterIOInputs = new ShooterIOInputsAutoLogged[3];
         for (int i = 0; i < shooterIOInputs.length; i++)
             shooterIOInputs[i] = new ShooterIOInputsAutoLogged();
+
+        sysIdRoutines = new SysIdRoutine[3];
+        sysIdRoutines[0] = new SysIdRoutine(
+            new SysIdRoutine.Config(),
+            new SysIdRoutine.Mechanism(shooterIOa::setOpenLoop, null, this)
+        );
+        sysIdRoutines[1] = new SysIdRoutine(
+            new SysIdRoutine.Config(),
+            new SysIdRoutine.Mechanism(shooterIOb::setOpenLoop, null, this)
+        );
+        sysIdRoutines[2] = new SysIdRoutine(
+            new SysIdRoutine.Config(),
+            new SysIdRoutine.Mechanism(shooterIOc::setOpenLoop, null, this)
+        );
     }
 
     private SystemState handleStateTransitions() {
@@ -55,6 +76,9 @@ public class ShooterSubsystem extends SubsystemBase {
             }
             case PASS -> {
                 return SystemState.PASSING;
+            }
+            case SYS_ID -> {
+                return SystemState.SYS_ID;
             }
             default -> {
                 System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
@@ -78,6 +102,8 @@ public class ShooterSubsystem extends SubsystemBase {
                 for (ShooterIO shooterIO : shooterIOs)
                     shooterIO.setClosedLoop(targetVelocity);
             }
+
+            case SYS_ID -> {}
 
             default -> {
                 System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);

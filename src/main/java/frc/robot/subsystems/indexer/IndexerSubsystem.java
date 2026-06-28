@@ -1,6 +1,8 @@
 package frc.robot.subsystems.indexer;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import lombok.Getter;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
 
@@ -14,13 +16,15 @@ public class IndexerSubsystem extends SubsystemBase {
     public enum WantedState {
         IDLE,
         FEED,
-        REVERSE
+        REVERSE,
+        SYS_ID
     }
 
     private enum SystemState {
         IDLING,
         FEEDING,
-        REVERSING
+        REVERSING,
+        SYS_ID
         // todo: add jam detection
     }
 
@@ -28,6 +32,9 @@ public class IndexerSubsystem extends SubsystemBase {
     private WantedState wantedState = WantedState.IDLE;
     private WantedState previousWantedState = WantedState.IDLE;
     private SystemState systemState = SystemState.IDLING;
+
+    @Getter private final SysIdRoutine conveyorSysIdRoutine;
+    @Getter private final SysIdRoutine kickerSysIdRoutine;
 
     private final ConveyorIO conveyorIO;
     private final KickerIO kickerIO;
@@ -37,6 +44,14 @@ public class IndexerSubsystem extends SubsystemBase {
     public IndexerSubsystem(ConveyorIO conveyorIO, KickerIO kickerIO) {
         this.conveyorIO = conveyorIO;
         this.kickerIO = kickerIO;
+        this.conveyorSysIdRoutine = new SysIdRoutine(
+            new SysIdRoutine.Config(),
+            new SysIdRoutine.Mechanism(conveyorIO::setOpenLoop, null, this)
+        );
+        this.kickerSysIdRoutine = new SysIdRoutine(
+            new SysIdRoutine.Config(),
+            new SysIdRoutine.Mechanism(kickerIO::setOpenLoop, null, this)
+        );
     }
 
     private SystemState handleStateTransitions() {
@@ -46,6 +61,9 @@ public class IndexerSubsystem extends SubsystemBase {
             }
             case REVERSE -> {
                 return SystemState.REVERSING;
+            }
+            case SYS_ID -> {
+                return SystemState.SYS_ID;
             }
             default -> {
                 System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
@@ -65,6 +83,8 @@ public class IndexerSubsystem extends SubsystemBase {
                 conveyorIO.setClosedLoop(CONVEYOR_REVERSE_SPEED);
                 kickerIO.setClosedLoop(KICKER_REVERSE_SPEED);
             }
+
+            case SYS_ID -> {}
 
             default -> {
                 System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);

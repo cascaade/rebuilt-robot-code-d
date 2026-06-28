@@ -182,6 +182,9 @@ public class RobotContainer {
             ledSubsystem
         );
 
+        if (Constants.currentMode == RobotMode.SYS_ID)
+            superstructure.setWantedSuperState(WantedSuperState.SYS_ID);
+
         configureBindings();
 
         autoBrain = new AutoBrain(superstructure, swerveSubsystem);
