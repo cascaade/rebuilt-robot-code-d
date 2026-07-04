@@ -9,15 +9,18 @@ import edu.wpi.first.math.kinematics.*;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.units.measure.MutTime;
+import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.*;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants;
 import frc.robot.RobotState;
 import frc.robot.util.OperatorDashboard;
 import frc.robot.util.SwerveMathUtil;
 import frc.robot.util.SwerveMathUtil.TranslationOutput;
+import lombok.Getter;
 import lombok.Setter;
 import org.littletonrobotics.junction.*;
 
@@ -69,10 +72,13 @@ public class SwerveSubsystem extends SubsystemBase {
     private final GyroIOInputsAutoLogged gyroIOInputs;
     private Rotation2d targetRotation = new Rotation2d();
 
-    private final SDSSwerveModule[] modules;
-    private SwerveModulePosition[] modulePositions;
+    @Getter
+    private final SysIdRoutine driveSysIdRoutine;
 
     private SwerveSample requestedSwerveSample;
+
+    private final SDSSwerveModule[] modules;
+    private SwerveModulePosition[] modulePositions;
 
     public SwerveSubsystem(
         CommandXboxController controller,
@@ -85,6 +91,10 @@ public class SwerveSubsystem extends SubsystemBase {
         this.controller = controller;
         this.gyroIO = gyroIO;
         this.gyroIOInputs = new GyroIOInputsAutoLogged();
+        this.driveSysIdRoutine = new SysIdRoutine(
+            new SysIdRoutine.Config(),
+            new SysIdRoutine.Mechanism(this::applySysIdVoltage, null, this)
+        );
 
         //== Required Setup ==//
         modules = new SDSSwerveModule[]{
@@ -304,6 +314,12 @@ public class SwerveSubsystem extends SubsystemBase {
         poseEstimator.update(rawGyroRotation, updatedModulePositions);
         RobotState.getInstance().addPoseObservation(poseEstimator.getEstimatedPosition());
         OperatorDashboard.getField().setRobotPose(getPose());
+    }
+
+    public void applySysIdVoltage(Voltage volts) {
+        for (int i = 0; i < 4; i++) {
+            modules[i].setSysIdVoltage(volts);
+        }
     }
 
     @AutoLogOutput(key = "Odometry/Alignment/IsAligned")
