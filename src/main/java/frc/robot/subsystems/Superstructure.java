@@ -196,9 +196,9 @@ public class Superstructure extends SubsystemBase {
             case SYS_ID -> {
                 swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.SYS_ID);
                 intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.SYS_ID);
-//                indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.SYS_ID);
-//                shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.SYS_ID);
-//                ledSubsystem.setWantedState(LEDSubsystem.WantedState.SYS_ID);
+                indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.SYS_ID);
+                shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.SYS_ID);
+                ledSubsystem.setWantedState(ledState);
             }
             default -> {
                 System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), currentSuperState);
