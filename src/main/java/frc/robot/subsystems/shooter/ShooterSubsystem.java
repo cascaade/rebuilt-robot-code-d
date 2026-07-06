@@ -41,7 +41,7 @@ public class ShooterSubsystem extends SubsystemBase {
     private final MutAngularVelocity targetVelocity = RadiansPerSecond.mutable(0);
 
     @Getter
-    private final SysIdRoutine[] sysIdRoutines;
+    private final SysIdRoutine sysIdRoutine;
 
     private final ShooterIO[] shooterIOs;
     private final ShooterIOInputsAutoLogged[] shooterIOInputs;
@@ -54,18 +54,13 @@ public class ShooterSubsystem extends SubsystemBase {
         for (int i = 0; i < shooterIOInputs.length; i++)
             shooterIOInputs[i] = new ShooterIOInputsAutoLogged();
 
-        sysIdRoutines = new SysIdRoutine[3];
-        sysIdRoutines[0] = new SysIdRoutine(
+        sysIdRoutine = new SysIdRoutine(
             new SysIdRoutine.Config(),
-            new SysIdRoutine.Mechanism(shooterIOa::setOpenLoop, null, this)
-        );
-        sysIdRoutines[1] = new SysIdRoutine(
-            new SysIdRoutine.Config(),
-            new SysIdRoutine.Mechanism(shooterIOb::setOpenLoop, null, this)
-        );
-        sysIdRoutines[2] = new SysIdRoutine(
-            new SysIdRoutine.Config(),
-            new SysIdRoutine.Mechanism(shooterIOc::setOpenLoop, null, this)
+            new SysIdRoutine.Mechanism(volts -> {
+                shooterIOa.setOpenLoop(volts);
+                shooterIOb.setOpenLoop(volts);
+                shooterIOc.setOpenLoop(volts);
+            }, null, this)
         );
     }
 

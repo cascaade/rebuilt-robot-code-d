@@ -195,10 +195,51 @@ public class RobotContainer {
             controller.leftBumper().or(controller.a()).whileTrue(superstructure.intakeCommand());
             controller.rightTrigger().or(controller.b()).whileTrue(superstructure.shootCommand());
         } else if (Constants.currentMode == RobotMode.SYS_ID) {
-            controller.a().whileTrue(intakeSubsystem.getRollers().getSysIdRoutine().dynamic(Direction.kForward));
-            controller.b().whileTrue(intakeSubsystem.getRollers().getSysIdRoutine().dynamic(Direction.kReverse));
-            controller.x().whileTrue(intakeSubsystem.getWrist().getSysIdRoutine().dynamic(Direction.kForward));
-            controller.y().whileTrue(intakeSubsystem.getWrist().getSysIdRoutine().dynamic(Direction.kReverse));
+            var leftBumper = controller.leftBumper();
+            var rightBumper = controller.rightBumper();
+            var leftTrigger = controller.leftTrigger();
+
+            // no meta key | Swerve
+            var noMeta = leftBumper.negate().and(rightBumper.negate()).and(leftTrigger.negate());
+            noMeta.and(controller.a()).whileTrue(swerveSubsystem.getDriveSysIdRoutine().dynamic(Direction.kForward));
+            noMeta.and(controller.b()).whileTrue(swerveSubsystem.getDriveSysIdRoutine().dynamic(Direction.kReverse));
+            noMeta.and(controller.x()).whileTrue(swerveSubsystem.getDriveSysIdRoutine().quasistatic(Direction.kForward));
+            noMeta.and(controller.y()).whileTrue(swerveSubsystem.getDriveSysIdRoutine().quasistatic(Direction.kReverse));
+
+            // leftBumper meta key | Intake (Wrist)
+            var leftBumperOnly = leftBumper.and(rightBumper.negate()).and(leftTrigger.negate());
+            leftBumperOnly.and(controller.a()).whileTrue(intakeSubsystem.getWrist().getSysIdRoutine().dynamic(Direction.kForward));
+            leftBumperOnly.and(controller.b()).whileTrue(intakeSubsystem.getWrist().getSysIdRoutine().dynamic(Direction.kReverse));
+            leftBumperOnly.and(controller.x()).whileTrue(intakeSubsystem.getWrist().getSysIdRoutine().quasistatic(Direction.kForward));
+            leftBumperOnly.and(controller.y()).whileTrue(intakeSubsystem.getWrist().getSysIdRoutine().quasistatic(Direction.kReverse));
+
+            // rightBumper meta key | Intake (Rollers)
+            var rightBumperOnly = rightBumper.and(leftBumper.negate()).and(leftTrigger.negate());
+            rightBumperOnly.and(controller.a()).whileTrue(intakeSubsystem.getRollers().getSysIdRoutine().dynamic(Direction.kForward));
+            rightBumperOnly.and(controller.b()).whileTrue(intakeSubsystem.getRollers().getSysIdRoutine().dynamic(Direction.kReverse));
+            rightBumperOnly.and(controller.x()).whileTrue(intakeSubsystem.getRollers().getSysIdRoutine().quasistatic(Direction.kForward));
+            rightBumperOnly.and(controller.y()).whileTrue(intakeSubsystem.getRollers().getSysIdRoutine().quasistatic(Direction.kReverse));
+
+            // leftTrigger meta key | Indexer (Conveyor)
+            var leftTriggerOnly = leftTrigger.and(leftBumper.negate()).and(rightBumper.negate());
+            leftTriggerOnly.and(controller.a()).whileTrue(indexerSubsystem.getConveyorSysIdRoutine().dynamic(Direction.kForward));
+            leftTriggerOnly.and(controller.b()).whileTrue(indexerSubsystem.getConveyorSysIdRoutine().dynamic(Direction.kReverse));
+            leftTriggerOnly.and(controller.x()).whileTrue(indexerSubsystem.getConveyorSysIdRoutine().quasistatic(Direction.kForward));
+            leftTriggerOnly.and(controller.y()).whileTrue(indexerSubsystem.getConveyorSysIdRoutine().quasistatic(Direction.kReverse));
+
+            // leftTrigger AND meta key | Indexer (Kicker)
+            var leftTriggerAndLeftBumper = leftTrigger.and(leftBumper).and(rightBumper.negate());
+            leftTriggerAndLeftBumper.and(controller.a()).whileTrue(indexerSubsystem.getKickerSysIdRoutine().dynamic(Direction.kForward));
+            leftTriggerAndLeftBumper.and(controller.b()).whileTrue(indexerSubsystem.getKickerSysIdRoutine().dynamic(Direction.kReverse));
+            leftTriggerAndLeftBumper.and(controller.x()).whileTrue(indexerSubsystem.getKickerSysIdRoutine().quasistatic(Direction.kForward));
+            leftTriggerAndLeftBumper.and(controller.y()).whileTrue(indexerSubsystem.getKickerSysIdRoutine().quasistatic(Direction.kReverse));
+            
+            // rightBumper AND leftBumper meta keys | Shooter
+            var leftBumperAndRightBumper = leftBumper.and(rightBumper).and(leftTrigger.negate());
+            leftBumperAndRightBumper.and(controller.a()).whileTrue(shooterSubsystem.getSysIdRoutine().dynamic(Direction.kForward));
+            leftBumperAndRightBumper.and(controller.b()).whileTrue(shooterSubsystem.getSysIdRoutine().dynamic(Direction.kReverse));
+            leftBumperAndRightBumper.and(controller.x()).whileTrue(shooterSubsystem.getSysIdRoutine().quasistatic(Direction.kForward));
+            leftBumperAndRightBumper.and(controller.y()).whileTrue(shooterSubsystem.getSysIdRoutine().quasistatic(Direction.kReverse));
         }
     }
 
