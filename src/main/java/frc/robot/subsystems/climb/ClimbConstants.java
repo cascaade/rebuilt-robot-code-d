@@ -3,8 +3,7 @@ package frc.robot.subsystems.climb;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
-import edu.wpi.first.units.measure.Angle;
-import edu.wpi.first.units.measure.Voltage;
+import edu.wpi.first.units.measure.*;
 import frc.robot.Constants;
 import frc.robot.util.TunableControlConstants;
 
@@ -27,7 +26,7 @@ public class ClimbConstants {
     }
 
     public static final double CLIMBER_ZERO_VELOCITY_THRESHOLD = 0;
-    public static final double CLIMBER_ZERO_VELOCITY_DURATION = 0;
+    public static final Time CLIMBER_ZERO_VELOCITY_DURATION = Seconds.of(1);
     public static final Voltage CLIMBER_HOMING_VOLTAGE = Volts.of(1);
     public static final double CLIMBER_HOME_RESET_POSITION = 0;
 

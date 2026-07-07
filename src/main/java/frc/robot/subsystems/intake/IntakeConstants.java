@@ -16,7 +16,7 @@ public class IntakeConstants {
         public static final int WRIST_CURRENT_LIMIT = 40;
 
         public static final AngularVelocity WRIST_ZERO_VELOCITY_THRESHOLD = RadiansPerSecond.of(2);
-        public static final Time WRIST_ZERO_VELOCITY_DURATION = Seconds.of(.5);
+        public static final Time WRIST_ZERO_VELOCITY_DURATION = Seconds.of(1);
         public static final Voltage WRIST_HOMING_VOLTAGE = Volts.of(1);
         public static final Angle WRIST_HOME_RESET_POSITION = Radians.of(0);
 

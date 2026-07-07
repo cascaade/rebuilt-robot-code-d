@@ -6,6 +6,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.util.StableBoolean;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
@@ -42,7 +43,7 @@ public class ClimberSubsystem extends SubsystemBase {
     private WantedState previousWantedState = WantedState.IDLE;
     private SystemState systemState = SystemState.IDLING;
 
-    private double climberHomeTimestamp = Double.NaN;
+    private StableBoolean zeroVelocityDetector = new StableBoolean(CLIMBER_ZERO_VELOCITY_DURATION);
     private boolean isClimberHomed = false;
 
     private MutAngle setpointPosition = Radians.mutable(0);
@@ -91,11 +92,8 @@ public class ClimberSubsystem extends SubsystemBase {
 
     private SystemState handleStateTransitions() {
         if (!isClimberHomed && wantedState != WantedState.HOME) {
+            zeroVelocityDetector.reset();
             return SystemState.IDLING;
-        }
-
-        if (previousWantedState == WantedState.HOME && wantedState != WantedState.HOME) {
-            climberHomeTimestamp = Double.NaN;
         }
 
         switch (wantedState) {
@@ -105,24 +103,20 @@ public class ClimberSubsystem extends SubsystemBase {
                 }
 
                 if (DriverStation.isEnabled()) {
-                    if (climbIOInputs.velocity.isNear(RadiansPerSecond.of(0), CLIMBER_ZERO_VELOCITY_THRESHOLD)) {
-                        if (Double.isNaN(climberHomeTimestamp)) {
-                            climberHomeTimestamp = Timer.getFPGATimestamp();
-                            return SystemState.HOMING;
-                        } else if (Timer.getFPGATimestamp() - climberHomeTimestamp >= CLIMBER_ZERO_VELOCITY_DURATION) {
-                            climberHomeTimestamp = Double.NaN;
-                            isClimberHomed = true;
-                            tareClimberPosition(CLIMBER_HOME_RESET_POSITION);
-                            setWantedState(WantedState.IDLE);
-                            return SystemState.IDLING;
-                        } else {
-                            return SystemState.HOMING;
-                        }
-                    } else {
-                        climberHomeTimestamp = Double.NaN;
-                        return SystemState.HOMING;
+                    if (zeroVelocityDetector.update(
+                        climbIOInputs.velocity.isNear(
+                            RadiansPerSecond.of(0),
+                            CLIMBER_ZERO_VELOCITY_THRESHOLD
+                        )
+                    )) {
+                        isClimberHomed = true;
+                        tareClimberPosition(CLIMBER_HOME_RESET_POSITION);
+                        setWantedState(WantedState.IDLE);
+                        return SystemState.IDLING;
                     }
                 }
+
+                return SystemState.HOMING;
             }
             case STOW -> {
                 if (isAtPosition(CLIMBER_STOWED_SETPOINT)) {

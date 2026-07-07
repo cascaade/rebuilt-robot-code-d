@@ -233,7 +233,7 @@ public class RobotContainer {
             leftTriggerAndLeftBumper.and(controller.b()).whileTrue(indexerSubsystem.getKickerSysIdRoutine().dynamic(Direction.kReverse));
             leftTriggerAndLeftBumper.and(controller.x()).whileTrue(indexerSubsystem.getKickerSysIdRoutine().quasistatic(Direction.kForward));
             leftTriggerAndLeftBumper.and(controller.y()).whileTrue(indexerSubsystem.getKickerSysIdRoutine().quasistatic(Direction.kReverse));
-            
+
             // rightBumper AND leftBumper meta keys | Shooter
             var leftBumperAndRightBumper = leftBumper.and(rightBumper).and(leftTrigger.negate());
             leftBumperAndRightBumper.and(controller.a()).whileTrue(shooterSubsystem.getSysIdRoutine().dynamic(Direction.kForward));

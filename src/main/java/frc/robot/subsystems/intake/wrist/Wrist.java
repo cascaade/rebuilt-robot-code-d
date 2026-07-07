@@ -9,6 +9,7 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants;
 import frc.robot.Constants.RobotMode;
 import frc.robot.util.MotorAnalysis;
+import frc.robot.util.StableBoolean;
 import lombok.Getter;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
@@ -39,11 +40,12 @@ public class Wrist extends SubsystemBase {
     private WantedState previousWantedState = WantedState.IDLE;
     private SystemState systemState = SystemState.IDLING;
 
-    private double wristHomeTimestamp = Double.NaN;
-    private boolean isWristHomed = false;
-
     @Getter
     private final SysIdRoutine sysIdRoutine;
+
+    private final StableBoolean isAtAngleDetector = new StableBoolean(Seconds.of(1));
+    private final StableBoolean zeroVelocityDetector = new StableBoolean(WRIST_ZERO_VELOCITY_DURATION);
+    private boolean isWristHomed = false;
 
     private final WristIO wristIO;
     private final WristIOInputsAutoLogged wristIOInputs = new WristIOInputsAutoLogged();
@@ -62,7 +64,7 @@ public class Wrist extends SubsystemBase {
         if (MotorAnalysis.check("Intake/Wrist")) return SystemState.BROKEN;
 
         if (!isWristHomed && wantedState != WantedState.HOME) {
-            wristHomeTimestamp = Double.NaN;
+            zeroVelocityDetector.reset();
             return SystemState.IDLING;
         }
 
@@ -79,10 +81,8 @@ public class Wrist extends SubsystemBase {
                 }
 
                 if (!DriverStation.isDisabled()) {
-                    if (Constants.currentMode == RobotMode.SIM) {
-                        if (Double.isNaN(wristHomeTimestamp)) wristHomeTimestamp = Timer.getFPGATimestamp();
-                        else if (Seconds.of(Timer.getFPGATimestamp() - wristHomeTimestamp).gte(Seconds.of(2))) {
-                            wristHomeTimestamp = Double.NaN;
+                    if (Constants.currentMode == RobotMode.SIM) { // simulation just waits the delay time
+                        if (zeroVelocityDetector.update(true)) {
                             isWristHomed = true;
                             tareWristPosition(WRIST_HOME_RESET_POSITION);
                             setWantedState(WantedState.IDLE);
@@ -90,18 +90,16 @@ public class Wrist extends SubsystemBase {
                         return SystemState.HOMING;
                     }
 
-                    if (wristIOInputs.velocity.isNear(RadiansPerSecond.of(0), WRIST_ZERO_VELOCITY_THRESHOLD)) {
-                        if (Double.isNaN(wristHomeTimestamp)) {
-                            wristHomeTimestamp = Timer.getFPGATimestamp();
-                        } else if (Seconds.of(Timer.getFPGATimestamp() - wristHomeTimestamp).gte(WRIST_ZERO_VELOCITY_DURATION)) {
-                            wristHomeTimestamp = Double.NaN;
-                            isWristHomed = true;
-                            tareWristPosition(WRIST_HOME_RESET_POSITION);
-                            setWantedState(WantedState.IDLE);
-                            return SystemState.IDLING;
-                        }
-                    } else {
-                        wristHomeTimestamp = Double.NaN;
+                    if (zeroVelocityDetector.update(
+                        wristIOInputs.velocity.isNear(
+                            RadiansPerSecond.of(0),
+                            WRIST_ZERO_VELOCITY_THRESHOLD
+                        )
+                    )) {
+                        isWristHomed = true;
+                        tareWristPosition(WRIST_HOME_RESET_POSITION);
+                        setWantedState(WantedState.IDLE);
+                        return SystemState.IDLING;
                     }
                 }
 
@@ -164,9 +162,9 @@ public class Wrist extends SubsystemBase {
     }
 
     private boolean isAtAngle(Angle angle) {
-        return angle.isNear(
+        return isAtAngleDetector.update(angle.isNear(
             wristIOInputs.position.getMeasure(),
             WRIST_SETPOINT_TOLERANCE
-        );
+        ));
     }
 }
