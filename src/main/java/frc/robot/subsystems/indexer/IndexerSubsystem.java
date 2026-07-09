@@ -2,6 +2,7 @@ package frc.robot.subsystems.indexer;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.util.StableBoolean;
 import lombok.Getter;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
@@ -9,8 +10,7 @@ import org.littletonrobotics.junction.Logger;
 import static edu.wpi.first.units.Units.*;
 import static frc.robot.subsystems.indexer.IndexerConstants.ConveyorConstants.CONVEYOR_FEED_SPEED;
 import static frc.robot.subsystems.indexer.IndexerConstants.ConveyorConstants.CONVEYOR_REVERSE_SPEED;
-import static frc.robot.subsystems.indexer.IndexerConstants.KickerConstants.KICKER_FEED_SPEED;
-import static frc.robot.subsystems.indexer.IndexerConstants.KickerConstants.KICKER_REVERSE_SPEED;
+import static frc.robot.subsystems.indexer.IndexerConstants.KickerConstants.*;
 
 public class IndexerSubsystem extends SubsystemBase {
     public enum WantedState {
@@ -24,8 +24,8 @@ public class IndexerSubsystem extends SubsystemBase {
         IDLING,
         FEEDING,
         REVERSING,
-        SYS_ID
-        // todo: add jam detection
+        SYS_ID,
+        JAMMED
     }
 
     @Setter
@@ -35,6 +35,8 @@ public class IndexerSubsystem extends SubsystemBase {
 
     @Getter private final SysIdRoutine conveyorSysIdRoutine;
     @Getter private final SysIdRoutine kickerSysIdRoutine;
+
+    private final StableBoolean jamDetector = new StableBoolean(KICKER_JAM_DURATION);
 
     private final ConveyorIO conveyorIO;
     private final KickerIO kickerIO;
@@ -55,6 +57,22 @@ public class IndexerSubsystem extends SubsystemBase {
     }
 
     private SystemState handleStateTransitions() {
+        boolean jammed =
+            switch (wantedState) {
+                case FEED, REVERSE -> jamDetector.update(
+                    kickerIOInputs.velocity.isNear(RadiansPerSecond.of(0), KICKER_JAM_THRESHOLD)
+                );
+
+                default -> {
+                    jamDetector.reset();
+                    yield false;
+                }
+            };
+
+        if (jammed) {
+            return SystemState.JAMMED;
+        }
+
         switch (wantedState) {
             case FEED -> {
                 return SystemState.FEEDING;

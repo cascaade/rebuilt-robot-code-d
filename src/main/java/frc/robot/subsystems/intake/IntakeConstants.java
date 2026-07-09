@@ -85,8 +85,7 @@ public class IntakeConstants {
         public static final AngularVelocity ROLLERS_INTAKE_SPEED = RadiansPerSecond.of(50);
         public static final AngularVelocity ROLLERS_OUTTAKE_SPEED = RadiansPerSecond.of(-50);
 
-        public static final AngularVelocity ROLLERS_INTAKE_JAM_THRESHOLD = RadiansPerSecond.of(5);
-        public static final AngularVelocity ROLLERS_OUTTAKE_JAM_THRESHOLD = RadiansPerSecond.of(-5);
+        public static final AngularVelocity ROLLERS_JAM_THRESHOLD = RadiansPerSecond.of(5);
 
         public static final Time ROLLERS_JAM_DURATION = Seconds.of(1);
 

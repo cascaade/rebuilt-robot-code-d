@@ -53,7 +53,7 @@ public class Rollers extends SubsystemBase {
         boolean jammed =
             switch (wantedState) {
                 case INTAKE, OUTTAKE -> jamDetector.update(
-                    rollersIOInputs.velocity.isNear(RadiansPerSecond.of(0), ROLLERS_INTAKE_JAM_THRESHOLD)
+                    rollersIOInputs.velocity.isNear(RadiansPerSecond.of(0), ROLLERS_JAM_THRESHOLD)
                 );
 
                 default -> {

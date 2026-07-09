@@ -3,7 +3,7 @@ package frc.robot.subsystems.indexer;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
-import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.*;
 import frc.robot.Constants;
 import frc.robot.util.TunableControlConstants;
 
@@ -67,6 +67,9 @@ public class IndexerConstants {
         public static final AngularVelocity KICKER_REVERSE_SPEED = RadiansPerSecond.of(50);
 
         public static final int KICKER_CURRENT_LIMIT = 30;
+
+        public static final AngularVelocity KICKER_JAM_THRESHOLD = RadiansPerSecond.of(5);
+        public static final Time KICKER_JAM_DURATION = Seconds.of(1);
 
         public static final double KICKER_MOTOR_REDUCTION = 3.0 / 1.0;
         public static final double KICKER_ENCODER_POSITION_FACTOR = 2 * Math.PI / KICKER_MOTOR_REDUCTION;
