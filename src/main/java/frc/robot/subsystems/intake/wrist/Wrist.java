@@ -3,13 +3,12 @@ package frc.robot.subsystems.intake.wrist;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants;
 import frc.robot.Constants.RobotMode;
 import frc.robot.util.MotorAnalysis;
-import frc.robot.util.StableBoolean;
+import frc.robot.util.TimedCondition;
 import lombok.Getter;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
@@ -43,8 +42,8 @@ public class Wrist extends SubsystemBase {
     @Getter
     private final SysIdRoutine sysIdRoutine;
 
-    private final StableBoolean isAtAngleDetector = new StableBoolean(Seconds.of(1));
-    private final StableBoolean zeroVelocityDetector = new StableBoolean(WRIST_ZERO_VELOCITY_DURATION);
+    private final TimedCondition isAtAngleDetector = new TimedCondition(Seconds.of(1));
+    private final TimedCondition zeroVelocityDetector = new TimedCondition(WRIST_ZERO_VELOCITY_DURATION);
     private boolean isWristHomed = false;
 
     private final WristIO wristIO;

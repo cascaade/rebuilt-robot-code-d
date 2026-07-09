@@ -5,12 +5,12 @@ import edu.wpi.first.wpilibj.Timer;
 
 import static edu.wpi.first.units.Units.*;
 
-public class StableBoolean {
+public class TimedCondition {
     private double startTime = Double.NaN;
 
     private final Time duration;
 
-    public StableBoolean(Time duration) {
+    public TimedCondition(Time duration) {
         this.duration = duration;
     }
 

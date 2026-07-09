@@ -2,7 +2,7 @@ package frc.robot.subsystems.indexer;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
-import frc.robot.util.StableBoolean;
+import frc.robot.util.TimedCondition;
 import lombok.Getter;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
@@ -36,7 +36,7 @@ public class IndexerSubsystem extends SubsystemBase {
     @Getter private final SysIdRoutine conveyorSysIdRoutine;
     @Getter private final SysIdRoutine kickerSysIdRoutine;
 
-    private final StableBoolean jamDetector = new StableBoolean(KICKER_JAM_DURATION);
+    private final TimedCondition jamDetector = new TimedCondition(KICKER_JAM_DURATION);
 
     private final ConveyorIO conveyorIO;
     private final KickerIO kickerIO;

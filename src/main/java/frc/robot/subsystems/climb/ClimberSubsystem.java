@@ -3,10 +3,9 @@ package frc.robot.subsystems.climb;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.MutAngle;
 import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.util.StableBoolean;
+import frc.robot.util.TimedCondition;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedNetworkNumber;
@@ -43,7 +42,7 @@ public class ClimberSubsystem extends SubsystemBase {
     private WantedState previousWantedState = WantedState.IDLE;
     private SystemState systemState = SystemState.IDLING;
 
-    private StableBoolean zeroVelocityDetector = new StableBoolean(CLIMBER_ZERO_VELOCITY_DURATION);
+    private TimedCondition zeroVelocityDetector = new TimedCondition(CLIMBER_ZERO_VELOCITY_DURATION);
     private boolean isClimberHomed = false;
 
     private MutAngle setpointPosition = Radians.mutable(0);

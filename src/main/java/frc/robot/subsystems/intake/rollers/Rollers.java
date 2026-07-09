@@ -1,10 +1,9 @@
 package frc.robot.subsystems.intake.rollers;
 
 import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
-import frc.robot.util.StableBoolean;
+import frc.robot.util.TimedCondition;
 import lombok.Getter;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
@@ -33,7 +32,7 @@ public class Rollers extends SubsystemBase {
     private WantedState previousWantedState = WantedState.IDLE;
     private SystemState systemState = SystemState.IDLING;
 
-    private StableBoolean jamDetector = new StableBoolean(ROLLERS_JAM_DURATION);
+    private TimedCondition jamDetector = new TimedCondition(ROLLERS_JAM_DURATION);
 
     @Getter
     private final SysIdRoutine sysIdRoutine;
