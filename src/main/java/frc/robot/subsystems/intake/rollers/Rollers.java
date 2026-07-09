@@ -4,6 +4,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.util.StableBoolean;
 import lombok.Getter;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
@@ -32,7 +33,7 @@ public class Rollers extends SubsystemBase {
     private WantedState previousWantedState = WantedState.IDLE;
     private SystemState systemState = SystemState.IDLING;
 
-    private double rollersJamTimestamp = Double.NaN;
+    private StableBoolean jamDetector = new StableBoolean(ROLLERS_JAM_DURATION);
 
     @Getter
     private final SysIdRoutine sysIdRoutine;
@@ -49,31 +50,27 @@ public class Rollers extends SubsystemBase {
     }
 
     private SystemState handleStateTransitions() {
+        boolean jammed =
+            switch (wantedState) {
+                case INTAKE, OUTTAKE -> jamDetector.update(
+                    rollersIOInputs.velocity.isNear(RadiansPerSecond.of(0), ROLLERS_INTAKE_JAM_THRESHOLD)
+                );
+
+                default -> {
+                    jamDetector.reset();
+                    yield false;
+                }
+            };
+
+        if (jammed) {
+            return SystemState.JAMMED;
+        }
+
         switch (wantedState) {
             case INTAKE -> {
-                if (rollersIOInputs.velocity.lt(ROLLERS_INTAKE_JAM_THRESHOLD)) {
-                    if (Double.isNaN(rollersJamTimestamp)) {
-                        rollersJamTimestamp = Timer.getFPGATimestamp();
-                    } else if (Seconds.of(Timer.getFPGATimestamp() - rollersJamTimestamp).gt(ROLLERS_JAM_DURATION)) {
-                        return SystemState.JAMMED;
-                    }
-                } else {
-                    rollersJamTimestamp = Double.NaN;
-                }
-
                 return SystemState.INTAKING;
             }
             case OUTTAKE -> {
-                if (rollersIOInputs.velocity.lt(ROLLERS_OUTTAKE_JAM_THRESHOLD)) {
-                    if (Double.isNaN(rollersJamTimestamp)) {
-                        rollersJamTimestamp = Timer.getFPGATimestamp();
-                    } else if (Seconds.of(Timer.getFPGATimestamp() - rollersJamTimestamp).gt(ROLLERS_JAM_DURATION)) {
-                        return SystemState.JAMMED;
-                    }
-                } else {
-                    rollersJamTimestamp = Double.NaN;
-                }
-
                 return SystemState.OUTTAKING;
             }
             case SYS_ID -> {
