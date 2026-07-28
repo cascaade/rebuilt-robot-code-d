@@ -1,8 +1,13 @@
 package frc.robot.subsystems.led;
 
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import lombok.Setter;
 import org.littletonrobotics.junction.Logger;
+
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 import static frc.robot.subsystems.led.LEDAnimation.LEDAnimationType.*;
 import static frc.robot.subsystems.led.LEDConstants.BUFFER_LENGTH;
@@ -41,12 +46,30 @@ public class LEDSubsystem extends SubsystemBase {
     private WantedState previousWantedState = WantedState.DISPLAY_OFF;
     private SystemState systemState = SystemState.DISPLAYING_OFF;
 
+    private final SendableChooser<WantedState> chooser;
+
     private final LEDControllerIO controllerIO;
     private final LEDControllerIOInputsAutoLogged controllerIOInputs;
 
     public LEDSubsystem(LEDControllerIO controllerIO) {
         this.controllerIO = controllerIO;
         this.controllerIOInputs = new LEDControllerIOInputsAutoLogged();
+
+        chooser = new SendableChooser<>();
+
+        for (WantedState state : WantedState.values()) {
+            String name = Arrays.stream(state.name().toLowerCase().split("_"))
+                .map(s -> Character.toUpperCase(s.charAt(0)) + s.substring(1))
+                .collect(Collectors.joining(" "));
+
+            if (state == WantedState.DISPLAY_OFF) {
+                chooser.setDefaultOption(name, state);
+            } else {
+                chooser.addOption(name, state);
+            }
+        }
+
+        SmartDashboard.putData("LED State", chooser);
     }
 
     public SystemState handleStateTransitions() {
@@ -78,8 +101,8 @@ public class LEDSubsystem extends SubsystemBase {
                     BLINK,
                     0,
                     BUFFER_LENGTH,
-                    2,
-                    new int[]{255, 160, 0}
+                    3,
+                    new int[]{255, 255, 0}
                 ));
                 break;
             case TELEOP:
@@ -87,7 +110,7 @@ public class LEDSubsystem extends SubsystemBase {
                     BLINK,
                     0,
                     BUFFER_LENGTH,
-                    2,
+                    3,
                     new int[]{0, 255, 0}
                 ));
                 break;
@@ -96,7 +119,7 @@ public class LEDSubsystem extends SubsystemBase {
                     LARSON,
                     0,
                     BUFFER_LENGTH,
-                    3,
+                    1,
                     new int[]{0, 255, 0}
                 ));
                 break;
@@ -105,7 +128,7 @@ public class LEDSubsystem extends SubsystemBase {
                     LARSON,
                     0,
                     20,
-                    12,
+                    0.5,
                     new int[]{0, 0, 255}
                 ));
                 break;
@@ -114,15 +137,18 @@ public class LEDSubsystem extends SubsystemBase {
                     FLOW,
                     0,
                     BUFFER_LENGTH,
-                    4,
-                    new int[]{0, 0, 255}
+                    2,
+                    new int[]{255, 0, 255},
+                    new int[]{255, 40, 40},
+                    new int[]{255, 80, 0}
                 ));
+                break;
             case HOMING:
                 controllerIO.setAnimation(new LEDAnimation(
                     FLOW,
                     0,
                     10,
-                    10,
+                    1,
                     new int[]{255, 255, 255}
                 ));
                 break;
@@ -131,7 +157,7 @@ public class LEDSubsystem extends SubsystemBase {
                     ROTATION,
                     0,
                     BUFFER_LENGTH,
-                    -4,
+                    -1,
                     new int[]{0, 0, 255},
                     new int[]{0, 0, 255},
                     new int[]{255, 225, 0},
@@ -145,6 +171,8 @@ public class LEDSubsystem extends SubsystemBase {
 
     @Override
     public void periodic() {
+        setWantedState(chooser.getSelected());
+
         this.systemState = handleStateTransitions();
         applyStates();
         this.previousWantedState = wantedState;
@@ -152,7 +180,6 @@ public class LEDSubsystem extends SubsystemBase {
         Logger.recordOutput("LEDs/WantedState", wantedState);
         Logger.recordOutput("LEDs/SystemState", systemState);
 
-        // needed for sim only
         controllerIO.update();
     }
 }
