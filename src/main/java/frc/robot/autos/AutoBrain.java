@@ -23,6 +23,24 @@ public class AutoBrain {
     private AutoRoutine cachedAuto;
     private String autoThatIsCached;
 
+    private static final Set<String> SHOOT_POINTS = Set.of(
+        "4", "4a", "4b",
+        "6", "6a", "6b"
+    );
+
+    private static final Set<String> WAIT_POINTS = Set.of(
+        "67"
+    );
+
+    private static final Set<String> INTAKE_PATHS = Set.of(
+        "Auto2__2_5", "Auto2__5_6a", "Auto2__2_3",
+        "Auto3__5_6", "Auto1__2_3", "Auto2__2_4a",
+        "Auto2__5_2", "Auto1__2_5", "Auto3__5_2",
+        "Auto1__2_4", "Auto1__4_11", "Auto1__2_9",
+        "Auto3__5_10", "Auto1__1_3", "Auto1__5_2",
+        "Auto1__4_3", "Auto1__4_13"
+    );
+
     public AutoBrain(Superstructure superstructure, SwerveSubsystem swerveSubsystem) {
         this.superstructure = superstructure;
         this.swerveSubsystem = swerveSubsystem;
@@ -94,12 +112,12 @@ public class AutoBrain {
             String EP = points[i + 1];
             String pathN = pathNames[i];
 
-            if (shouldShootAfter(EP)) {
+            if (SHOOT_POINTS.contains(EP)) {
                 paths[i].done().onTrue(Commands.sequence(
                     superstructure.shootCommand().withTimeout(6),
                     paths[i + 1].cmd()
                 ));
-            } else if (shouldIntakeDuring(pathN)) {
+            } else if (INTAKE_PATHS.contains(pathN)) {
                 paths[i].active().onTrue(
                     Commands.runOnce(
                         () -> superstructure.setWantedSuperState(
@@ -117,7 +135,7 @@ public class AutoBrain {
                 );
 
                 paths[i].done().onTrue(paths[i + 1].cmd());
-            } else if (shouldWaitfor5After(EP)) {
+            } else if (WAIT_POINTS.contains(EP)) {
                 paths[i].done().onTrue(
                     paths[i + 1].cmd()
                 );
@@ -131,7 +149,7 @@ public class AutoBrain {
         String lastEP = points[points.length - 1];
         AutoTrajectory lastPath = paths[paths.length - 1];
 
-        if (shouldShootAfter(lastEP)) {
+        if (SHOOT_POINTS.contains(lastEP)) {
             paths[paths.length - 1].done().onTrue(Commands.sequence(
                 superstructure.shootCommand()
             ));
@@ -192,35 +210,6 @@ public class AutoBrain {
         }
         updateBuiltBoolean();
         return cachedAuto;
-    }
-
-    /**
-     * Returns true if the shooter flywheel should begin spinning at the START
-     * of the given path segment, so it is up to speed by the time the robot
-     * reaches the shoot waypoint at the end of that segment.
-     * <p>
-     * Add any path here where pre-spinning the shooter during travel is required.
-     */
-    private boolean shouldSpinShooterDuring(String path) {
-        return path.equals("Auto3__10_6");
-    }
-
-    private boolean shouldShootAfter(String EP) {
-        return EP.equals("4a") || EP.equals("4b") || EP.equals("4") || EP.equals("6")
-            || EP.equals("6a") || EP.equals("6b");
-    }
-
-    private boolean shouldWaitfor5After(String EP) {
-        return EP.equals("67");
-    }
-
-    private boolean shouldIntakeDuring(String path) {
-        return path.equals("Auto2__2_5") || path.equals("Auto2__5_6a") || path.equals("Auto2__2_3") ||
-            path.equals("Auto3__5_6") || path.equals("Auto1__2_3") || path.equals("Auto2__2_4a") ||
-            path.equals("Auto2__5_2") || path.equals("Auto1__2_5") || path.equals("Auto3__5_2") ||
-            path.equals("Auto1__2_4") || path.equals("Auto1__4_11") || path.equals("Auto1__2_9") ||
-            path.equals("Auto3__5_10") || path.equals("Auto1__1_3") || path.equals("Auto1__5_2") ||
-            path.equals("Auto1__4_3") || path.equals("Auto1__4_13");
     }
 
     private void updateBuiltBoolean() {
