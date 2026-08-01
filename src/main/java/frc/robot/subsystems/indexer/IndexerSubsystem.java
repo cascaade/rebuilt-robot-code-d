@@ -83,11 +83,13 @@ public class IndexerSubsystem extends SubsystemBase {
             case SYS_ID -> {
                 return SystemState.SYS_ID;
             }
-            default -> {
-                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
+            case IDLE -> {
                 return SystemState.IDLING;
             }
         }
+
+        System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
+        return SystemState.IDLING;
     }
 
     private void applyStates() {
@@ -95,21 +97,23 @@ public class IndexerSubsystem extends SubsystemBase {
             case FEEDING -> {
                 conveyorIO.setClosedLoop(CONVEYOR_FEED_SPEED);
                 kickerIO.setClosedLoop(KICKER_FEED_SPEED);
+                return;
             }
 
             case REVERSING -> {
                 conveyorIO.setClosedLoop(CONVEYOR_REVERSE_SPEED);
                 kickerIO.setClosedLoop(KICKER_REVERSE_SPEED);
+                return;
             }
 
-            case SYS_ID -> {}
-
-            default -> {
-                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
-                conveyorIO.setOpenLoop(Volts.of(0));
-                kickerIO.setOpenLoop(Volts.of(0));
+            case SYS_ID, IDLING, JAMMED -> {
+                return;
             }
         }
+
+        System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+        conveyorIO.setOpenLoop(Volts.of(0));
+        kickerIO.setOpenLoop(Volts.of(0));
     }
 
     public void periodic() {

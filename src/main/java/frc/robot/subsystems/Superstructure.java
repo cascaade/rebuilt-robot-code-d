@@ -105,11 +105,9 @@ public class Superstructure extends SubsystemBase {
             case SYS_ID -> {
                 return CurrentSuperState.SYS_ID;
             }
-            default -> {
-                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedSuperState);
-            }
         }
 
+        System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedSuperState);
         return CurrentSuperState.DRIVE;
     }
 
@@ -123,15 +121,18 @@ public class Superstructure extends SubsystemBase {
             case DRIVE -> {
                 if (DriverStation.isAutonomousEnabled()) {
                     swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.TRAJECTORY);
+                    ledSubsystem.setWantedState(LEDSubsystem.WantedState.AUTONOMOUS);
                     shooterState = ShooterSubsystem.WantedState.RESPONSIVE;
-                    ledState = LEDSubsystem.WantedState.AUTONOMOUS;
                 } else {
                     swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.TELEOP);
-                    ledState = LEDSubsystem.WantedState.TELEOP;
+                    ledSubsystem.setWantedState(LEDSubsystem.WantedState.TELEOP);
                 }
 
                 intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.IDLE);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
+                shooterSubsystem.setWantedState(shooterState);
+                ledSubsystem.setWantedState(ledState);
+                return;
             }
             case INTAKE -> {
                 if (DriverStation.isAutonomousEnabled()) {
@@ -142,13 +143,17 @@ public class Superstructure extends SubsystemBase {
 
                 intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.INTAKE);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.REVERSE);
-                ledState = LEDSubsystem.WantedState.INTAKING;
+                shooterSubsystem.setWantedState(shooterState);
+                ledSubsystem.setWantedState(LEDSubsystem.WantedState.INTAKING);
+                return;
             }
             case AIMING_HUB -> {
                 swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.AIM_HUB);
                 intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.IDLE);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
-                ledState = LEDSubsystem.WantedState.AIMING_HUB;
+                shooterSubsystem.setWantedState(shooterState);
+                ledSubsystem.setWantedState(LEDSubsystem.WantedState.AIMING_HUB);
+                return;
             }
             case SHOOTING -> {
                 if (RobotState.getInstance().isOutsideAllianceZone()) {
@@ -162,11 +167,15 @@ public class Superstructure extends SubsystemBase {
                 }
 
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.FEED);
+                shooterSubsystem.setWantedState(shooterState);
+                ledSubsystem.setWantedState(ledState);
+                return;
             }
             case PROTECTED -> {
                 swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.CROSS);
                 intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.IDLE);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
+                return;
             }
             case HOMING -> {
                 swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.STOP);
@@ -174,6 +183,9 @@ public class Superstructure extends SubsystemBase {
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
                 shooterState = ShooterSubsystem.WantedState.IDLE;
                 ledState = LEDSubsystem.WantedState.HOMING;
+                shooterSubsystem.setWantedState(shooterState);
+                ledSubsystem.setWantedState(ledState);
+                return;
             }
             case DISABLED -> {
                 requestedSwerveSample = null;
@@ -198,15 +210,17 @@ public class Superstructure extends SubsystemBase {
                 intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.SYS_ID);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.SYS_ID);
                 shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.SYS_ID);
-                ledSubsystem.setWantedState(ledState);
-            }
-            default -> {
-                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), currentSuperState);
+                ledSubsystem.setWantedState(LEDSubsystem.WantedState.SYS_ID);
+                return;
             }
         }
 
-        shooterSubsystem.setWantedState(shooterState);
-        ledSubsystem.setWantedState(ledState);
+        System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), currentSuperState);
+        swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.STOP);
+        intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.IDLE);
+        indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
+        shooterSubsystem.setWantedState(ShooterSubsystem.WantedState.IDLE);
+        ledSubsystem.setWantedState(LEDSubsystem.WantedState.ERROR);
     }
 
     @Override

@@ -148,6 +148,9 @@ public class SwerveSubsystem extends SubsystemBase {
             case CROSS -> {
                 return SystemState.CROSSED;
             }
+            case STOP -> {
+                return SystemState.STOPPED;
+            }
             default -> {
                 System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
                 return SystemState.STOPPED;
@@ -158,7 +161,7 @@ public class SwerveSubsystem extends SubsystemBase {
     private void applyStates() {
         switch (systemState) {
             case SYS_ID -> {
-
+                return;
             }
             case AIMING_HUB -> {
                 OrientedChassisSpeeds chassisSpeeds = new OrientedChassisSpeeds(
@@ -171,6 +174,7 @@ public class SwerveSubsystem extends SubsystemBase {
 
                 adjustSpeedsForPresetRotation(chassisSpeeds);
                 submitChassisSpeeds(chassisSpeeds);
+                return;
             }
             case TELEOP -> {
                 double rawX = controller.getLeftX();
@@ -192,6 +196,7 @@ public class SwerveSubsystem extends SubsystemBase {
 
                 adjustSpeedsForPresetRotation(chassisSpeeds);
                 submitChassisSpeeds(chassisSpeeds);
+                return;
             }
             case AIMING_PASS -> {
                 double rawX = controller.getLeftX();
@@ -213,6 +218,7 @@ public class SwerveSubsystem extends SubsystemBase {
 
                 adjustSpeedsForPresetRotation(chassisSpeeds);
                 submitChassisSpeeds(chassisSpeeds);
+                return;
             }
             case TRAJECTORY -> {
                 if (requestedSwerveSample == null) {
@@ -241,19 +247,21 @@ public class SwerveSubsystem extends SubsystemBase {
 
                 // dispose of swerve sample to prevent repetition
                 requestedSwerveSample = null;
+                return;
             }
             case STOPPED -> {
                 for (int i = 0; i < 4; i++) {
                     modules[i].stopDrive();
                 }
+                return;
             }
             case CROSSED -> {
                 setModulesToCrossPosition(false);
-            }
-            default -> {
-                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+                return;
             }
         }
+
+        System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
     }
 
     /**

@@ -107,28 +107,44 @@ public class Wrist extends SubsystemBase {
             case SYS_ID -> {
                 return SystemState.SYS_ID;
             }
-            default -> {
-                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
+            case IDLE -> {
                 return SystemState.IDLING;
             }
         }
+
+        System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
+        return SystemState.IDLING;
     }
 
     private void applyStates() {
         switch (systemState) {
-            case STOWING -> moveToPosition(WRIST_STOWED_SETPOINT);
+            case STOWING -> {
+                moveToPosition(WRIST_STOWED_SETPOINT);
+                return;
+            }
 
-            case DEPLOYING -> moveToPosition(WRIST_DEPLOYED_SETPOINT);
+            case DEPLOYING -> {
+                moveToPosition(WRIST_DEPLOYED_SETPOINT);
+                return;
+            }
 
-            case HOMING -> wristIO.setOpenLoop(WRIST_HOMING_VOLTAGE);
+            case HOMING -> {
+                wristIO.setOpenLoop(WRIST_HOMING_VOLTAGE);
+                return;
+            }
 
-            case SYS_ID -> {}
+            case SYS_ID -> {
+                return;
+            }
 
-            default -> {
-                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+            case IDLING, BROKEN -> {
                 wristIO.setOpenLoop(Volts.of(0));
+                return;
             }
         }
+
+        System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+        wristIO.setOpenLoop(Volts.of(0));
     }
 
     public void periodic() {

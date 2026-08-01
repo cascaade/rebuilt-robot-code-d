@@ -24,7 +24,9 @@ public class LEDSubsystem extends SubsystemBase {
         INTAKING,
         HOMING,
         SHOOT,
-        BOOT
+        BOOT,
+        SYS_ID,
+        ERROR
     }
 
     private enum SystemState {
@@ -38,7 +40,9 @@ public class LEDSubsystem extends SubsystemBase {
         INTAKING,
         HOMING,
         SHOOT,
-        BOOT
+        BOOT,
+        SYS_ID,
+        ERROR
     }
 
     @Setter
@@ -82,11 +86,11 @@ public class LEDSubsystem extends SubsystemBase {
             case DISPLAYING_OFF:
                 controllerIO.clearAnimation();
                 controllerIO.setLEDs(0, 0, 0);
-                break;
+                return;
             case DISABLED:
                 controllerIO.clearAnimation();
                 controllerIO.setLEDs(255, 0, 0);
-                break;
+                return;
             case DISCONNECTED:
                 controllerIO.setAnimation(new LEDAnimation(
                     BLINK,
@@ -95,7 +99,7 @@ public class LEDSubsystem extends SubsystemBase {
                     1,
                     new int[]{255, 0, 0}
                 ));
-                break;
+                return;
             case AUTONOMOUS:
                 controllerIO.setAnimation(new LEDAnimation(
                     BLINK,
@@ -104,7 +108,7 @@ public class LEDSubsystem extends SubsystemBase {
                     3,
                     new int[]{255, 255, 0}
                 ));
-                break;
+                return;
             case TELEOP:
                 controllerIO.setAnimation(new LEDAnimation(
                     BLINK,
@@ -113,7 +117,7 @@ public class LEDSubsystem extends SubsystemBase {
                     3,
                     new int[]{0, 255, 0}
                 ));
-                break;
+                return;
             case AIMING_HUB:
                 controllerIO.setAnimation(new LEDAnimation(
                     LARSON,
@@ -122,7 +126,7 @@ public class LEDSubsystem extends SubsystemBase {
                     1,
                     new int[]{0, 255, 0}
                 ));
-                break;
+                return;
             case INTAKING:
                 controllerIO.setAnimation(new LEDAnimation(
                     LARSON,
@@ -131,7 +135,7 @@ public class LEDSubsystem extends SubsystemBase {
                     0.5,
                     new int[]{0, 0, 255}
                 ));
-                break;
+                return;
             case PASSING:
                 controllerIO.setAnimation(new LEDAnimation(
                     FLOW,
@@ -142,7 +146,7 @@ public class LEDSubsystem extends SubsystemBase {
                     new int[]{255, 40, 40},
                     new int[]{255, 80, 0}
                 ));
-                break;
+                return;
             case HOMING:
                 controllerIO.setAnimation(new LEDAnimation(
                     FLOW,
@@ -151,7 +155,27 @@ public class LEDSubsystem extends SubsystemBase {
                     1,
                     new int[]{255, 255, 255}
                 ));
-                break;
+                return;
+            case SYS_ID:
+                controllerIO.setAnimation(new LEDAnimation(
+                    FLOW,
+                    0,
+                    10,
+                    1,
+                    new int[]{255, 80, 0},
+                    new int[]{255, 40, 80},
+                    new int[]{255, 0, 255}
+                ));
+                return;
+            case ERROR:
+                controllerIO.setAnimation(new LEDAnimation(
+                    BLINK,
+                    0,
+                    10,
+                    10,
+                    new int[]{255, 0, 0}
+                ));
+                return;
             case BOOT, SHOOT:
                 controllerIO.setAnimation(new LEDAnimation(
                     ROTATION,
@@ -163,10 +187,11 @@ public class LEDSubsystem extends SubsystemBase {
                     new int[]{255, 225, 0},
                     new int[]{255, 225, 0}
                 ));
-                break;
-            default:
-                System.out.println("Couldn't find match for LEDSubsystem.SystemState");
+                return;
         }
+
+        System.out.println("Couldn't find match for LEDSubsystem.SystemState");
+        controllerIO.setLEDs(0, 0, 0);
     }
 
     @Override

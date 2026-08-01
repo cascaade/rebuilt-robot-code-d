@@ -75,11 +75,13 @@ public class ShooterSubsystem extends SubsystemBase {
             case SYS_ID -> {
                 return SystemState.SYS_ID;
             }
-            default -> {
-                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
+            case IDLE -> {
                 return SystemState.IDLING;
             }
         }
+
+        System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
+        return SystemState.IDLING;
     }
 
     private void applyStates() {
@@ -89,6 +91,8 @@ public class ShooterSubsystem extends SubsystemBase {
 
                 for (ShooterIO shooterIO : shooterIOs)
                     shooterIO.setClosedLoop(targetVelocity);
+
+                return;
             }
 
             case PASSING -> {
@@ -96,18 +100,29 @@ public class ShooterSubsystem extends SubsystemBase {
 
                 for (ShooterIO shooterIO : shooterIOs)
                     shooterIO.setClosedLoop(targetVelocity);
+
+                return;
             }
 
-            case SYS_ID -> {}
+            case SYS_ID -> {
+                return;
+            }
 
-            default -> {
-                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+            case IDLING -> {
                 targetVelocity.mut_replace(Double.NaN, RadiansPerSecond);
 
                 for (ShooterIO shooterIO : shooterIOs)
                     shooterIO.setOpenLoop(Volts.of(0));
+
+                return;
             }
         }
+
+        System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+        targetVelocity.mut_replace(Double.NaN, RadiansPerSecond);
+
+        for (ShooterIO shooterIO : shooterIOs)
+            shooterIO.setOpenLoop(Volts.of(0));
     }
 
     public void periodic() {

@@ -54,7 +54,6 @@ public class Rollers extends SubsystemBase {
                 case INTAKE, OUTTAKE -> jamDetector.update(
                     rollersIOInputs.velocity.isNear(RadiansPerSecond.of(0), ROLLERS_JAM_THRESHOLD)
                 );
-
                 default -> {
                     jamDetector.reset();
                     yield false;
@@ -76,26 +75,39 @@ public class Rollers extends SubsystemBase {
                 if (DriverStation.isTestEnabled()) return SystemState.SYS_ID;
                 else return SystemState.IDLING;
             }
-            default -> {
-                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
+            case IDLE -> {
                 return SystemState.IDLING;
             }
         }
+
+        System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
+        return SystemState.IDLING;
     }
 
     private void applyStates() {
         switch (systemState) {
-            case INTAKING -> rollersIO.setClosedLoop(ROLLERS_INTAKE_SPEED);
+            case INTAKING -> {
+                rollersIO.setClosedLoop(ROLLERS_INTAKE_SPEED);
+                return;
+            }
 
-            case OUTTAKING -> rollersIO.setClosedLoop(ROLLERS_OUTTAKE_SPEED);
+            case OUTTAKING -> {
+                rollersIO.setClosedLoop(ROLLERS_OUTTAKE_SPEED);
+                return;
+            }
 
-            case SYS_ID -> {}
+            case SYS_ID, JAMMED -> {
+                return;
+            }
 
-            default -> {
-                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+            case IDLING -> {
                 rollersIO.setOpenLoop(Volts.of(0));
+                return;
             }
         }
+
+        System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+        rollersIO.setOpenLoop(Volts.of(0));
     }
 
     public void periodic() {

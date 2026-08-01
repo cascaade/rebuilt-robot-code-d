@@ -90,11 +90,10 @@ public class IntakeSubsystem extends SubsystemBase {
             case SYS_ID -> {
                 return SystemState.SYS_ID;
             }
-            default -> {
-                System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
-                return SystemState.IDLING;
-            }
         }
+
+        System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);
+        return SystemState.IDLING;
     }
 
     private void applyStates() {
@@ -104,18 +103,22 @@ public class IntakeSubsystem extends SubsystemBase {
                 //   we set the home state after home has completed causing eternal home loop
                 wrist.setWantedState(Wrist.WantedState.HOME);
                 rollers.setWantedState(Rollers.WantedState.IDLE);
+                return;
             }
             case DEPLOYING -> {
                 wrist.setWantedState(Wrist.WantedState.DEPLOY);
                 rollers.setWantedState(Rollers.WantedState.IDLE);
+                return;
             }
             case INTAKING -> {
                 wrist.setWantedState(Wrist.WantedState.DEPLOY);
                 rollers.setWantedState(Rollers.WantedState.INTAKE);
+                return;
             }
             case OUTTAKING -> {
                 wrist.setWantedState(Wrist.WantedState.DEPLOY);
                 rollers.setWantedState(Rollers.WantedState.OUTTAKE);
+                return;
             }
             case PULSING -> {
                 rollers.setWantedState(Rollers.WantedState.IDLE);
@@ -127,21 +130,28 @@ public class IntakeSubsystem extends SubsystemBase {
                 } else {
                     wrist.setWantedState(Wrist.WantedState.DEPLOY);
                 }
+                return;
             }
             case STOWING -> {
                 rollers.setWantedState(Rollers.WantedState.IDLE);
                 wrist.setWantedState(Wrist.WantedState.STOW);
+                return;
             }
             case SYS_ID -> {
                 rollers.setWantedState(Rollers.WantedState.SYS_ID);
                 wrist.setWantedState(Wrist.WantedState.SYS_ID);
+                return;
             }
-            default -> {
-                System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+            case IDLING -> {
                 rollers.setWantedState(Rollers.WantedState.IDLE);
                 wrist.setWantedState(Wrist.WantedState.IDLE);
+                return;
             }
         }
+
+        System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
+        rollers.setWantedState(Rollers.WantedState.IDLE);
+        wrist.setWantedState(Wrist.WantedState.IDLE);
     }
 
     public boolean hasHomeCompleted() {
