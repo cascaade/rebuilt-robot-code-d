@@ -90,6 +90,9 @@ public class IntakeSubsystem extends SubsystemBase {
             case SYS_ID -> {
                 return SystemState.SYS_ID;
             }
+            case IDLE ->  {
+                return SystemState.IDLING;
+            }
         }
 
         System.out.printf("Fell through on %s wanted state %s%n", this.getClass().getSimpleName(), wantedState);

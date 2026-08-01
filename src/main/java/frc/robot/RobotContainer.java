@@ -191,9 +191,9 @@ public class RobotContainer {
     }
 
     private void configureBindings() {
-        if (Constants.currentMode == RobotMode.REAL) {
-            controller.leftBumper().or(controller.a()).whileTrue(superstructure.intakeCommand());
-            controller.rightTrigger().or(controller.b()).whileTrue(superstructure.shootCommand());
+        if (Constants.currentMode == RobotMode.REAL || Constants.currentMode == RobotMode.SIM) {
+            controller.leftBumper().or(controller.x()).whileTrue(superstructure.intakeCommand());
+            controller.rightTrigger().or(controller.y()).whileTrue(superstructure.shootCommand());
         } else if (Constants.currentMode == RobotMode.SYS_ID) {
             var leftBumper = controller.leftBumper();
             var rightBumper = controller.rightBumper();

@@ -50,7 +50,8 @@ public class LEDSubsystem extends SubsystemBase {
     private WantedState previousWantedState = WantedState.DISPLAY_OFF;
     private SystemState systemState = SystemState.DISPLAYING_OFF;
 
-    private final SendableChooser<WantedState> chooser;
+    // CHOOSER IS DEBUG ONLY
+//    private final SendableChooser<WantedState> chooser;
 
     private final LEDControllerIO controllerIO;
     private final LEDControllerIOInputsAutoLogged controllerIOInputs;
@@ -59,21 +60,21 @@ public class LEDSubsystem extends SubsystemBase {
         this.controllerIO = controllerIO;
         this.controllerIOInputs = new LEDControllerIOInputsAutoLogged();
 
-        chooser = new SendableChooser<>();
+//        chooser = new SendableChooser<>();
 
-        for (WantedState state : WantedState.values()) {
-            String name = Arrays.stream(state.name().toLowerCase().split("_"))
-                .map(s -> Character.toUpperCase(s.charAt(0)) + s.substring(1))
-                .collect(Collectors.joining(" "));
-
-            if (state == WantedState.DISPLAY_OFF) {
-                chooser.setDefaultOption(name, state);
-            } else {
-                chooser.addOption(name, state);
-            }
-        }
-
-        SmartDashboard.putData("LED State", chooser);
+//        for (WantedState state : WantedState.values()) {
+//            String name = Arrays.stream(state.name().toLowerCase().split("_"))
+//                .map(s -> Character.toUpperCase(s.charAt(0)) + s.substring(1))
+//                .collect(Collectors.joining(" "));
+//
+//            if (state == WantedState.DISPLAY_OFF) {
+//                chooser.setDefaultOption(name, state);
+//            } else {
+//                chooser.addOption(name, state);
+//            }
+//        }
+//
+//        SmartDashboard.putData("LED State", chooser);
     }
 
     public SystemState handleStateTransitions() {
@@ -96,7 +97,7 @@ public class LEDSubsystem extends SubsystemBase {
                     BLINK,
                     0,
                     BUFFER_LENGTH,
-                    1,
+                    0.5,
                     new int[]{255, 0, 0}
                 ));
                 return;
@@ -105,7 +106,7 @@ public class LEDSubsystem extends SubsystemBase {
                     BLINK,
                     0,
                     BUFFER_LENGTH,
-                    3,
+                    1.5,
                     new int[]{255, 255, 0}
                 ));
                 return;
@@ -114,7 +115,7 @@ public class LEDSubsystem extends SubsystemBase {
                     BLINK,
                     0,
                     BUFFER_LENGTH,
-                    3,
+                    1.5,
                     new int[]{0, 255, 0}
                 ));
                 return;
@@ -131,8 +132,8 @@ public class LEDSubsystem extends SubsystemBase {
                 controllerIO.setAnimation(new LEDAnimation(
                     LARSON,
                     0,
-                    20,
-                    0.5,
+                    BUFFER_LENGTH,
+                    1,
                     new int[]{0, 0, 255}
                 ));
                 return;
@@ -141,7 +142,7 @@ public class LEDSubsystem extends SubsystemBase {
                     FLOW,
                     0,
                     BUFFER_LENGTH,
-                    2,
+                    .5,
                     new int[]{255, 0, 255},
                     new int[]{255, 40, 40},
                     new int[]{255, 80, 0}
@@ -151,7 +152,7 @@ public class LEDSubsystem extends SubsystemBase {
                 controllerIO.setAnimation(new LEDAnimation(
                     FLOW,
                     0,
-                    10,
+                    BUFFER_LENGTH,
                     1,
                     new int[]{255, 255, 255}
                 ));
@@ -160,7 +161,7 @@ public class LEDSubsystem extends SubsystemBase {
                 controllerIO.setAnimation(new LEDAnimation(
                     FLOW,
                     0,
-                    10,
+                    BUFFER_LENGTH,
                     1,
                     new int[]{255, 80, 0},
                     new int[]{255, 40, 80},
@@ -171,7 +172,7 @@ public class LEDSubsystem extends SubsystemBase {
                 controllerIO.setAnimation(new LEDAnimation(
                     BLINK,
                     0,
-                    10,
+                    BUFFER_LENGTH,
                     10,
                     new int[]{255, 0, 0}
                 ));
@@ -190,13 +191,13 @@ public class LEDSubsystem extends SubsystemBase {
                 return;
         }
 
-        System.out.println("Couldn't find match for LEDSubsystem.SystemState");
+        System.out.printf("Fell through on %s system state %s%n", this.getClass().getSimpleName(), systemState);
         controllerIO.setLEDs(0, 0, 0);
     }
 
     @Override
     public void periodic() {
-        setWantedState(chooser.getSelected());
+//        setWantedState(chooser.getSelected());
 
         this.systemState = handleStateTransitions();
         applyStates();

@@ -71,12 +71,8 @@ public class LEDControllerIOAddressableLED implements LEDControllerIO {
 
         switch (animation.animationType()) {
             case FLOW -> {
-                BooleanSupplier shouldReverse = () -> MathUtil.inputModulus((Timer.getFPGATimestamp() * animation.frameRate()), 0, 2) < 1;
-                DoubleSupplier throughSupplier = () -> MathUtil.inputModulus((Timer.getFPGATimestamp() * animation.frameRate()), 0, 1);
-                DoubleSupplier progressSupplier = () -> shouldReverse.getAsBoolean() ? 1 - throughSupplier.getAsDouble() : throughSupplier.getAsDouble();
-
-                var mask = LEDPattern.progressMaskLayer(progressSupplier);
-                var reverse = shouldReverse.getAsBoolean();
+                var mask = LEDPattern.progressMaskLayer(this::getProgress);
+                var reverse = shouldReverse();
 
                 pattern = getBase(animation.colors(), false)
                     .mask(reverse ? mask.reversed() : mask);
@@ -96,7 +92,7 @@ public class LEDControllerIOAddressableLED implements LEDControllerIO {
             }
             default ->
                 pattern = getBase(animation.colors(), false)
-                    .blink(Seconds.of(1 / animation.frameRate()));
+                    .blink(Seconds.of(1 / (animation.frameRate() * 2)));
         }
     }
 
@@ -125,10 +121,14 @@ public class LEDControllerIOAddressableLED implements LEDControllerIO {
         led.setData(buffer);
     }
 
+    private boolean shouldReverse() {
+        return MathUtil.inputModulus((Timer.getFPGATimestamp() * animation.frameRate()), 0, 1) < 0.5;
+    }
+
     private double getProgress() {
         var o = 3; // larger reduces the ceiling of the range of leds; important to stop leds from "wrapping" at ceiling edge
-        var reverse = MathUtil.inputModulus((Timer.getFPGATimestamp() * animation.frameRate()), 0, 2) < 1;
-        var through =  MathUtil.inputModulus((Timer.getFPGATimestamp() * animation.frameRate()), 0, 1);
+        var reverse = shouldReverse();
+        var through =  MathUtil.inputModulus((Timer.getFPGATimestamp() * animation.frameRate()) * 2, 0, 1);
         return reverse ? (BUFFER_LENGTH - o + 1) - through * (BUFFER_LENGTH - o) : through * (BUFFER_LENGTH - o); // o + 1 gets rid of "pausing" at edges
     }
 }

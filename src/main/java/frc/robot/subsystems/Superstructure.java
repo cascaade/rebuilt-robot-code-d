@@ -131,7 +131,6 @@ public class Superstructure extends SubsystemBase {
                 intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.IDLE);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
                 shooterSubsystem.setWantedState(shooterState);
-                ledSubsystem.setWantedState(ledState);
                 return;
             }
             case INTAKE -> {
@@ -159,22 +158,22 @@ public class Superstructure extends SubsystemBase {
                 if (RobotState.getInstance().isOutsideAllianceZone()) {
                     swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.AIM_PASS);
                     intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.INTAKE);
-                    ledState = LEDSubsystem.WantedState.PASSING;
+                    ledSubsystem.setWantedState(LEDSubsystem.WantedState.PASSING);
                 } else {
                     swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.CROSS);
                     intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.PULSE);
-                    ledState = LEDSubsystem.WantedState.SHOOT;
+                    ledSubsystem.setWantedState(LEDSubsystem.WantedState.SHOOT);
                 }
 
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.FEED);
                 shooterSubsystem.setWantedState(shooterState);
-                ledSubsystem.setWantedState(ledState);
                 return;
             }
             case PROTECTED -> {
                 swerveSubsystem.setWantedState(SwerveSubsystem.WantedState.CROSS);
                 intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.IDLE);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
+                ledSubsystem.setWantedState(LEDSubsystem.WantedState.BOOT);
                 return;
             }
             case HOMING -> {
@@ -182,9 +181,8 @@ public class Superstructure extends SubsystemBase {
                 intakeSubsystem.setWantedState(IntakeSubsystem.WantedState.HOME);
                 indexerSubsystem.setWantedState(IndexerSubsystem.WantedState.IDLE);
                 shooterState = ShooterSubsystem.WantedState.IDLE;
-                ledState = LEDSubsystem.WantedState.HOMING;
                 shooterSubsystem.setWantedState(shooterState);
-                ledSubsystem.setWantedState(ledState);
+                ledSubsystem.setWantedState(LEDSubsystem.WantedState.HOMING);
                 return;
             }
             case DISABLED -> {
